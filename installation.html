@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Eco Scatter · Eco Scatter Docs</title>
+<meta name="description" content="From the Superhive download to your first scatter in about five minutes. You need no internet connection after the download, and no restart.">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html" aria-label="Eco Scatter docs home">
+    <svg viewBox="0 0 30 22" fill="none" stroke="#e9c46a" stroke-width="1.5" stroke-linejoin="round"><path d="M8 2 L2.5 18 H13.5 Z"/><path d="M19 5 L14.5 18 H23.5 Z"/><path d="M0 20.5 H30" stroke="#e7ede8"/></svg>
+    Eco Scatter <small>Docs</small>
+  </a>
+  <div class="spacer"></div>
+  <span class="ver">Eco Scatter <b>5</b> · Blender 5.2+</span>
+</header>
+<div class="layout">
+<aside class="sitenav" aria-label="Documentation"></aside>
+<main class="doc">
+<div class="pagehead"><span class="eyebrow">Getting started</span><h1>Install Eco Scatter</h1><p class="lead">From the Superhive download to your first scatter in about five minutes. You need no internet connection after the download, and no restart.</p><span class="num-bg">1</span></div>
+
+
+  <!-- ============ BEFORE ============ -->
+  <section class="step" id="before">
+    <div class="sh">
+      <div class="num icon"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><path d="M20 33 L28 41 L45 23"/></svg></div>
+      <div class="kicker">Checklist</div>
+      <h2>Before you start</h2>
+    </div>
+    <p class="intro">Eco Scatter is a Blender <em>extension</em>: one zip that Blender installs, enables and updates for you. You never unzip it or copy folders by hand.</p>
+    <div class="needs">
+      <div class="need">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="2.5"/><path d="M12 6 V2.5 M5 9 L2.5 7.5"/></svg>
+        <b>Blender 5.2 or newer</b>
+        <span>5.2.0 is the minimum: the weather and snow tools need its simulation and volume nodes. Blender 5.3 is recommended.</span>
+      </div>
+      <div class="need">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21 H16 M12 17 V21"/></svg>
+        <b>Windows 10 or 11</b>
+        <span>Any PC that runs Blender well. There's nothing extra to install: no Python packages, no drivers.</span>
+      </div>
+      <div class="need">
+        <svg viewBox="0 0 24 24"><path d="M4 7 H20 V19 H4 Z"/><path d="M4 7 L7 4 H17 L20 7"/><path d="M12 10 V16 M9 13 L12 16 L15 13"/></svg>
+        <b>About 12 MB of disk</b>
+        <span>The add-on itself. Biome packs you add later live in their own library folder.</span>
+      </div>
+      <div class="need">
+        <svg viewBox="0 0 24 24"><path d="M3 12 C3 7 7 3 12 3 S21 7 21 12 17 21 12 21 3 17 3 12 Z"/><path d="M5 5 L19 19"/></svg>
+        <b>No internet needed</b>
+        <span>Eco Scatter never goes online. Blender's <span class="ui">Allow Online Access</span> can stay off.</span>
+      </div>
+    </div>
+    <div class="note">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11 V16 M12 7.5 V8"/></svg>
+      <p><b class="h">What permissions it asks for</b>Blender lists one permission for Eco Scatter: <span class="ui">Files</span>. It uses this to store your scatter presets and to install or remove biome packs. That's all it does with your disk.</p>
+    </div>
+  </section>
+
+  <!-- ============ 1 DOWNLOAD ============ -->
+  <section class="step" id="download">
+    <div class="sh">
+      <div class="num">1</div>
+      <div class="kicker">Superhive</div>
+      <h2>Download the zip</h2>
+    </div>
+    <p class="intro">Your copy of Eco Scatter lives in your Superhive account. You can download it again any time; there is no download limit.</p>
+
+    <div class="duo">
+      <div>
+        <ol class="steps">
+          <li><b>Sign in to Superhive</b>Use the account you bought Eco Scatter with.</li>
+          <li><b>Open your Orders</b>Click your account menu in the top-right corner, then <span class="ui">Orders</span>. You can also go straight to <a href="https://superhivemarket.com/account/orders" target="_blank" rel="noopener">superhivemarket.com/account/orders</a>.</li>
+          <li><b>Find Eco Scatter</b>Search the list by product name, or by the order ID on your receipt, then open the order.</li>
+          <li><b>Download the file</b>Save <code>eco_scatter-5_0_0.zip</code> somewhere easy to find, such as your Downloads folder.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="note warn">
+          <svg viewBox="0 0 24 24"><path d="M12 3 L22 20 H2 Z"/><path d="M12 10 V14 M12 17 V17.5"/></svg>
+          <p><b class="h">Leave the zip zipped</b>Don't extract it and don't rename it. Blender reads the zip directly. If your browser or an archive tool unpacked it for you, download it again.</p>
+        </div>
+        <div class="note">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11 V16 M12 7.5 V8"/></svg>
+          <p><b class="h">Bought as a guest?</b>The links in a guest receipt expire. Create a Superhive account with the same email address and your past orders are linked to it automatically. You'll always get the newest files from <span class="ui">Orders</span>.</p>
+        </div>
+        <div class="note tip">
+          <svg viewBox="0 0 24 24"><path d="M9 18 H15 M10 21 H14"/><path d="M12 3 C8 3 6 6 6 9 C6 12 9 13 9 16 H15 C15 13 18 12 18 9 C18 6 16 3 12 3 Z"/></svg>
+          <p><b class="h">Each file is virus-scanned</b>Superhive marks each file <em>Scanned</em> before it can be downloaded. If you see <em>Under review</em>, the file is still being checked; try again shortly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2 INSTALL ============ -->
+  <section class="step" id="install">
+    <div class="sh">
+      <div class="num">2</div>
+      <div class="kicker">Blender</div>
+      <h2>Install it in Blender</h2>
+    </div>
+    <p class="intro">There are two ways in and both end in the same place. <b>Install from Disk</b> always works. <b>Drag &amp; drop</b> is the quickest when File Explorer is already open.</p>
+
+    <div class="tabs" data-tabs>
+      <div class="tablist" role="tablist">
+        <button role="tab" aria-selected="true" aria-controls="t-disk" id="b-disk">Install from Disk <small>recommended</small></button>
+        <button role="tab" aria-selected="false" aria-controls="t-drop" id="b-drop">Drag &amp; drop <small>fastest</small></button>
+      </div>
+
+      <div class="tabpanel" id="t-disk" role="tabpanel" aria-labelledby="b-disk">
+        <figure class="wide">
+          <div class="media"><span class="badge"><i></i>Clip · 14 s</span>
+            <video src="media/install/install-from-disk.mp4" poster="media/install/install-from-disk.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Installing Eco Scatter from disk in Blender 5.3"></video>
+          </div>
+        </figure>
+        <div class="duo">
+          <div>
+            <ol class="steps">
+              <li><b>Open the Preferences</b><span class="ui-path">Edit<span class="sep">›</span>Preferences…</span></li>
+              <li><b>Go to Get Extensions</b>It's in the list on the left.</li>
+              <li><b>Open the menu at the top right</b>Click the small <span class="ui">⌄</span> arrow, then <span class="ui">Install from Disk…</span></li>
+              <li><b>Pick the zip</b>Browse to <code>eco_scatter-5_0_0.zip</code>, click it once, then click <span class="ui">Install from Disk</span>.</li>
+            </ol>
+          </div>
+          <div>
+            <table class="kv">
+              <tr><th colspan="2">Options in the file browser (leave them as they are)</th></tr>
+              <tr><td>Enable on Install</td><td>Ticked. Eco Scatter starts working straight away.</td></tr>
+              <tr><td>Repository</td><td><span class="ui">User Default</span>. This is your own extensions folder.</td></tr>
+              <tr><td>Legacy Add-ons</td><td>Ignore it. Eco Scatter is a modern extension.</td></tr>
+            </table>
+            <p class="muted" style="font-size:14.5px">You don't need to restart Blender or save your preferences. Blender remembers enabled extensions on its own.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabpanel" id="t-drop" role="tabpanel" aria-labelledby="b-drop" hidden>
+        <div class="duo">
+          <div>
+            <ol class="steps" style="margin-top:22px">
+              <li><b>Open Blender and File Explorer side by side</b>Show the folder that holds <code>eco_scatter-5_0_0.zip</code>.</li>
+              <li><b>Drag the zip onto Blender</b>Drop it anywhere in the Blender window, for example the 3D Viewport.</li>
+              <li><b>Confirm</b>Blender asks whether to install it. Keep <span class="ui">Enable on Install</span> ticked and confirm.</li>
+            </ol>
+            <div class="note tip">
+              <svg viewBox="0 0 24 24"><path d="M9 18 H15 M10 21 H14"/><path d="M12 3 C8 3 6 6 6 9 C6 12 9 13 9 16 H15 C15 13 18 12 18 9 C18 6 16 3 12 3 Z"/></svg>
+              <p><b class="h">From the Superhive receipt page</b>Superhive's receipt page also lets you drag an add-on's file straight from the browser into Blender. It works the same way.</p>
+            </div>
+          </div>
+          <figure style="margin-top:22px">
+            <div class="media"><img src="media/install/extension-details.webp" alt="Eco Scatter listed under Installed in Get Extensions, with its details open" loading="lazy"></div>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <h3>Where Blender puts it</h3>
+    <p>You never need to touch these folders. They're listed here so you know where things are when you back up, move to a new PC or ask for help.</p>
+    <div class="tree">
+      <div><span class="f">%APPDATA%\Blender Foundation\Blender\</span></div>
+      <div>├─ 5.3\extensions\user_default\<b>eco_scatter</b>\ <span class="c">the add-on: replaced on every update</span></div>
+      <div>├─ 5.3\extensions\.user\user_default\eco_scatter\ <span class="c">cache Eco Scatter builds as you work (safe to clear)</span></div>
+      <div>├─ 5.3\config\eco_scatter_presets\ <span class="c">scatter presets you save</span></div>
+      <div>└─ data\<b>eco biome library</b>\ <span class="c">biomes and packs: shared by every Blender version</span></div>
+    </div>
+    <div class="note">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11 V16 M12 7.5 V8"/></svg>
+      <p><b class="h">Each Blender version has its own extensions</b>Installing in Blender 5.3 doesn't install in 5.2, and the other way round. When you move to a newer Blender, let it import your previous settings on first start. If Eco Scatter isn't listed afterwards, install the zip once more. Your biome library sits outside the version folders, so every version shares it.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3 CHECK ============ -->
+  <section class="step" id="check">
+    <div class="sh">
+      <div class="num">3</div>
+      <div class="kicker">Two-minute test</div>
+      <h2>Check it works</h2>
+    </div>
+    <p class="intro">Three quick checks: the add-on is enabled, its tab is in the 3D Viewport, and it scatters.</p>
+
+    <h3>a. It's enabled</h3>
+    <div class="duo">
+      <div>
+        <p>Open <span class="ui-path">Edit<span class="sep">›</span>Preferences<span class="sep">›</span>Add-ons</span>, type <code>eco</code> in the search box, and look for a tick beside <span class="ui">Eco Scatter</span>.</p>
+        <p>Open the row with its arrow to see Eco Scatter's own preferences. At the top are two shortcuts:</p>
+        <ul>
+          <li><span class="ui">Enter Manager</span> opens the full-window manager, with the lister, statistics and all the preferences.</li>
+          <li><span class="ui">Open Biomes</span> opens the biome browser and the pack installer.</li>
+        </ul>
+        <p class="muted" style="font-size:14.5px">The defaults are good. You can come back to these settings later.</p>
+      </div>
+      <figure>
+        <div class="media"><img src="media/install/addon-preferences.webp" alt="Eco Scatter add-on preferences in Blender with Enter Manager and Open Biomes buttons" loading="lazy"></div>
+      </figure>
+    </div>
+
+    <h3>b. The Eco Scatter tab</h3>
+    <div class="duo flip">
+      <div>
+        <p>Everything happens in the 3D Viewport's sidebar. Move the mouse over the viewport, press <kbd>N</kbd>, and click the vertical <span class="ui">Eco Scatter</span> tab on the right edge.</p>
+        <p>You'll see the <span class="ui">Biomes</span> panel at the top and the <span class="ui">Scatter</span> panel below it. The Scatter panel holds the <span class="ui">Emitter</span> field and the <span class="ui">Density Scatter</span> card.</p>
+        <div class="note tip">
+          <svg viewBox="0 0 24 24"><path d="M9 18 H15 M10 21 H14"/><path d="M12 3 C8 3 6 6 6 9 C6 12 9 13 9 16 H15 C15 13 18 12 18 9 C18 6 16 3 12 3 Z"/></svg>
+          <p><b class="h">No sidebar?</b><kbd>N</kbd> only works while the mouse is over the 3D Viewport. You can also use <span class="ui-path">View<span class="sep">›</span>Sidebar</span>.</p>
+        </div>
+      </div>
+      <figure class="uishot"><div class="media"><img src="media/ui/main_overview.webp" alt="The Eco Scatter tab in the 3D Viewport sidebar" loading="lazy"></div></figure>
+    </div>
+
+    <h3>c. A first test scatter</h3>
+    <div class="duo">
+      <div>
+        <ol class="steps">
+          <li><b>Make a ground</b>Add a plane (<kbd>Shift</kbd> <kbd>A</kbd> › Mesh › Plane) and scale it up. This is the surface you scatter on.</li>
+          <li><b>Set it as the Emitter</b>In the Scatter panel, pick the plane in the <span class="ui">Emitter</span> field. The eyedropper beside it works too.</li>
+          <li><b>Select what to scatter</b>Add a small object, such as a cone, and select it in the viewport.</li>
+          <li><b>Scatter</b>On the <span class="ui">Density Scatter</span> card, click <span class="ui">Scatter Object(s)</span>.</li>
+        </ol>
+        <p>Copies appear across the plane at once, each system in its own colour, and a <span class="ui">Systems</span> list opens below. If you see that, Eco Scatter is fully installed. <b>You're done.</b></p>
+        <p class="muted" style="font-size:14.5px">The very first scatter in a session can take a moment while Eco Scatter loads its engine. After that it's instant.</p>
+      </div>
+      <figure>
+        <div class="media"><span class="badge"><i></i>Clip · 6 s</span>
+          <video src="media/clips/first-scatter.mp4" poster="media/clips/first-scatter.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Scattering a cone over a plane with Eco Scatter"></video>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 4 BIOMES ============ -->
+  <section class="step" id="biomes">
+    <div class="sh">
+      <div class="num">4</div>
+      <div class="kicker">Optional</div>
+      <h2>Biomes &amp; your library</h2>
+    </div>
+    <p class="intro">You can skip this for now: <b>six biomes come built in</b> and need no setup. You'll find them on the <span class="ui">Biome Builder</span> card under <span class="ui">New System</span>. Read on when you want to add biome packs or scatter your own asset libraries.</p>
+
+    <h3>The biome library</h3>
+    <div>
+      <div style="max-width:780px">
+        <p>Eco Scatter keeps biomes and installed packs in one library folder. Eco Scatter creates it the first time it's needed:</p>
+        <div class="code"><div class="lbl">Default library</div><pre>%APPDATA%\Blender Foundation\Blender\data\eco biome library</pre><button data-copy>Copy</button></div>
+        <p>Inside are three folders: <code>_biomes_</code>, <code>_presets_</code> and <code>_bitmaps_</code>. The library sits outside the version folders, so Blender 5.2, 5.3 and later all see the same biomes.</p>
+        <p>To keep it somewhere else, such as a bigger drive or a synced folder, open <span class="ui-path">Open Biomes<span class="sep">›</span>Scatpack<span class="sep">›</span>Settings<span class="sep">›</span>Library</span> and choose a folder. Leave it empty to use the default.</p>
+      </div>
+      <figure class="wide">
+        <div class="media"><img src="media/install/manager-scatpack.webp" alt="Eco Scatter manager, Scatpack tab, showing Install .scatpack and library settings" loading="lazy"></div>
+      </figure>
+    </div>
+
+    <h3>Installing a biome pack <span class="tag">.scatpack</span></h3>
+    <div class="duo flip">
+      <div>
+        <ol class="steps">
+          <li><b>Open Biomes</b>Click it in the sidebar's Biomes panel or in the add-on preferences. The first time, a short licence note appears (see the picture). Read it, then click <span class="ui">Open Biomes</span>.</li>
+          <li><b>Go to the Scatpack tab</b>Then click <span class="ui">Install .scatpack</span> and pick the pack file.</li>
+          <li><b>Or just drop it</b>Drag a <code>.scatpack</code> file from File Explorer onto the 3D Viewport.</li>
+        </ol>
+        <p>The pack's biomes show up on the <span class="ui">Biomes</span> tab straight away. To remove a pack completely, including its images, click the bin icon next to it under <span class="ui">Installed</span>. Removed files go to the Recycle Bin, so you can still get them back.</p>
+        <div class="note">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11 V16 M12 7.5 V8"/></svg>
+          <p><b class="h">About packs made for other tools</b>Some packs are licensed for use only with the tool they were made for. Check your pack's licence before importing it. Eco Scatter doesn't include, unlock or share any third-party pack. Biomes you make yourself are not affected.</p>
+        </div>
+      </div>
+      <figure>
+        <div class="media"><img src="media/install/biome-licence-notice.webp" alt="Biome Pack Licences notice dialog" loading="lazy"></div>
+      </figure>
+    </div>
+
+    <h3>Scatter from your own asset libraries</h3>
+    <div class="duo">
+      <div>
+        <p>Eco Scatter can scatter straight from Blender's asset libraries. Add your model folders once, in <span class="ui-path">Edit<span class="sep">›</span>Preferences<span class="sep">›</span>Asset Libraries<span class="sep">›</span>+</span>.</p>
+        <p>Then click <span class="ui">Shelf</span> on the Density Scatter card. An asset shelf opens at the bottom of the viewport. Click an asset to scatter it on the current surface, or drag it onto any mesh. Biome packs also find their models in these libraries automatically.</p>
+      </div>
+      <figure>
+        <div class="media"><img src="media/install/asset-libraries.webp" alt="Blender Preferences, Asset Libraries section with the add button" loading="lazy"></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 5 UPDATE ============ -->
+  <section class="step" id="update">
+    <div class="sh">
+      <div class="num">5</div>
+      <div class="kicker">New versions</div>
+      <h2>Updating</h2>
+    </div>
+    <p class="intro">An update is a normal install. Download the new zip from <span class="ui">Orders</span> and install it the same way. Blender replaces the old copy in place.</p>
+    <div class="duo">
+      <div>
+        <ol class="steps">
+          <li><b>Optional: back up your settings</b>In <span class="ui-path">Enter Manager<span class="sep">›</span>Preferences</span>, click <span class="ui">Export</span> to save your Eco Scatter preferences to a file. You can bring them back later with <span class="ui">Import</span>.</li>
+          <li><b>Download the new zip</b>Get it from your Superhive Orders page, as in step 1.</li>
+          <li><b>Install from Disk</b>Install it as in step 2. You don't need to uninstall first: the old folder is swapped for the new one and stays enabled.</li>
+          <li><b>Restart Blender</b>A fresh start makes sure every part of the new version is loaded.</li>
+        </ol>
+        <p><b>What stays as it was:</b> your preferences, your saved presets, your biome library and installed packs, and every scene you made. Older scenes are brought up to date automatically when you open them.</p>
+      </div>
+      <figure>
+        <div class="media"><img src="media/install/manager-preferences.webp" alt="Eco Scatter manager Preferences tab with Export and Import settings buttons" loading="lazy"></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 6 REMOVE ============ -->
+  <section class="step" id="remove">
+    <div class="sh">
+      <div class="num">6</div>
+      <div class="kicker">If you need to</div>
+      <h2>Uninstalling</h2>
+    </div>
+    <div class="duo">
+      <div>
+        <ol class="steps">
+          <li><b>Open Get Extensions</b><span class="ui-path">Edit<span class="sep">›</span>Preferences<span class="sep">›</span>Get Extensions</span></li>
+          <li><b>Open Eco Scatter's menu</b>Click the <span class="ui">⌄</span> at the right end of its row.</li>
+          <li><b>Uninstall</b>Click <span class="ui">Uninstall</span>. Blender removes the add-on folder.</li>
+        </ol>
+        <p>Your biome library and presets are kept, so a later reinstall picks up where you left off. To remove everything, delete the <code>eco biome library</code> folder yourself too (see <a href="#install">Where Blender puts it</a>).</p>
+        <p class="muted" style="font-size:14.5px">To switch Eco Scatter off for a while without removing it, untick it in <span class="ui">Add-ons</span> instead.</p>
+      </div>
+      <figure>
+        <div class="media"><img src="media/install/extension-menu.webp" alt="Get Extensions, Eco Scatter row menu with View Details, Visit Website and Uninstall" loading="lazy"></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ HELP ============ -->
+  <section class="step" id="help">
+    <div class="sh">
+      <div class="num icon"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><path d="M24 25 C24 19 28 16 32.5 16 C37 16 40.5 19 40.5 23.5 C40.5 30 32 30 32 37"/><path d="M32 45 V46"/></svg></div>
+      <div class="kicker">Something not right?</div>
+      <h2>Troubleshooting</h2>
+    </div>
+    <p class="intro">Most install problems come down to one of a few causes. Open the one that matches what you see.</p>
+
+    <div class="faq">
+      <details>
+        <summary>Blender refuses the zip<small>"Manifest validation failed", "not a valid extension", or nothing happens.</small></summary>
+        <div class="a">
+          <p>The file isn't the original zip. Usually a browser or archive tool unpacked it, or it was re-zipped from a folder.</p>
+          <ol><li>Delete the file and the folder that came out of it.</li><li>Download <code>eco_scatter-5_0_0.zip</code> again from Superhive Orders.</li><li>Install the zip itself, without opening it.</li></ol>
+        </div>
+      </details>
+      <details>
+        <summary>"Requires Blender 5.2.0 or newer"<small>Install stops with a version message.</small></summary>
+        <div class="a"><p>Eco Scatter 5 needs Blender 5.2 or newer. Check your version in the bottom-right corner of Blender's status bar, or in <span class="ui-path">Help<span class="sep">›</span>About</span>. Get the current release from blender.org; it installs beside your old version without replacing it.</p></div>
+      </details>
+      <details>
+        <summary>It installed, but there's no Eco Scatter tab<small>The sidebar shows Item / Tool / View only.</small></summary>
+        <div class="a">
+          <ol>
+            <li>Check it's enabled: <span class="ui-path">Preferences<span class="sep">›</span>Add-ons</span>, search <code>eco</code>, tick it.</li>
+            <li>Check you're in the 3D Viewport, in <span class="ui">Object Mode</span>, and the sidebar is open (<kbd>N</kbd>).</li>
+            <li>Tabs can scroll off the bottom when the window is short. Scroll over the tab strip or make the viewport taller.</li>
+            <li>Still nothing? See <a href="#console">read the error message</a> below. A red error in the console usually says why.</li>
+          </ol>
+        </div>
+      </details>
+      <details>
+        <summary>I installed it, but it's gone in another Blender version<small>Works in 5.3, missing in 5.2 (or the other way round).</small></summary>
+        <div class="a"><p>Each Blender version keeps its own extensions. Install the zip once in each version you use. Your biome library is shared by all of them, so it doesn't need moving.</p></div>
+      </details>
+      <details>
+        <summary>Two copies, or an old version keeps loading<small>Strange errors after an update, or two Eco Scatter rows.</small></summary>
+        <div class="a">
+          <ol>
+            <li>Open <span class="ui">Get Extensions</span> and look under <span class="ui">Installed</span>. If Eco Scatter is listed twice (for example in another repository), uninstall both.</li>
+            <li>Also look in <span class="ui">Add-ons</span> for an old copy installed as a legacy add-on, and remove it.</li>
+            <li>Restart Blender, then install the current zip once.</li>
+          </ol>
+        </div>
+      </details>
+      <details>
+        <summary>Scattering misbehaves right after an update<small>Odd results, or a system that won't rebuild.</small></summary>
+        <div class="a"><p>Restart Blender first. If that doesn't fix it, open <span class="ui-path">Enter Manager<span class="sep">›</span>Preferences<span class="sep">›</span>Relations &amp; Performance</span> and click <span class="ui">Clear</span> next to <span class="ui">Engine cache</span>. Eco Scatter rebuilds the cache the next time it needs it.</p></div>
+      </details>
+      <details id="console">
+        <summary>Read the error message (System Console)<small>The first thing to look at, and the most useful thing to send when asking for help.</small></summary>
+        <div class="a">
+          <div class="pair" style="margin-top:4px">
+            <div>
+              <ol><li>In Blender, choose <span class="ui-path">Window<span class="sep">›</span>Toggle System Console</span>.</li><li>A black window opens with Blender's messages. Repeat what went wrong, then scroll to the last red or <code>Error</code> lines.</li><li>For more detail, tick <span class="ui">Verbose Console Logging</span> in Eco Scatter's preferences (Relations &amp; Performance).</li></ol>
+              <p class="muted" style="font-size:14px">Closing the console window closes Blender too. Use the same menu item to hide it instead.</p>
+            </div>
+            <figure><div class="media"><img src="media/install/toggle-system-console.webp" alt="Blender Window menu with Toggle System Console" loading="lazy"></div></figure>
+          </div>
+        </div>
+      </details>
+      <details>
+        <summary>Test in a clean Blender<small>Rule out a clash with another add-on, without touching your setup.</small></summary>
+        <div class="a">
+          <p>This starts Blender with an empty, temporary profile: factory settings and no other add-ons. Your normal Blender, settings and extensions aren't changed. Run it in PowerShell, then install the zip in that window as in step 2:</p>
+          <div class="code"><div class="lbl">PowerShell</div><pre>$env:BLENDER_USER_RESOURCES = "$env:TEMP\blender-clean"; &amp; "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --factory-startup</pre><button data-copy>Copy</button></div>
+          <p>If Eco Scatter works there but not in your normal Blender, another add-on or an old copy is getting in the way: see <em>Two copies</em> above. Delete <code>%TEMP%\blender-clean</code> when you're finished.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Blender itself crashes<small>The window closes without a message.</small></summary>
+        <div class="a">
+          <p>Blender ships with a helper that records a debug log. In your Blender install folder (normally <code>C:\Program Files\Blender Foundation\Blender 5.3</code>), double-click <code>blender_debug_log.cmd</code>, repeat what crashed, then close Blender.</p>
+          <p>File Explorer then opens <code>%TEMP%\blender\debug_logs</code>. It holds <code>blender_debug_output.txt</code> and <code>blender_system_info.txt</code>; send both with your report.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="help-grid">
+      <div class="note tip" style="margin:0">
+        <svg viewBox="0 0 24 24"><path d="M9 18 H15 M10 21 H14"/><path d="M12 3 C8 3 6 6 6 9 C6 12 9 13 9 16 H15 C15 13 18 12 18 9 C18 6 16 3 12 3 Z"/></svg>
+        <p><b class="h">Still stuck?</b>Contact us through Eco Scatter's product page on Superhive. Messages there reach the developer directly. Include the details on the right and we can usually answer in one reply.</p>
+      </div>
+      <div class="report">
+        <h4>What to include</h4>
+        <ul>
+          <li>Blender version (bottom-right of the status bar)</li>
+          <li>Eco Scatter version (Get Extensions › Eco Scatter)</li>
+          <li>What you did, what you expected, what happened</li>
+          <li>The last lines from the System Console, or the debug log files</li>
+          <li>A screenshot, if it's something you can see</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  
+<nav class="pager" aria-label="Pages"></nav>
+</main>
+<aside class="toc" aria-label="On this page"></aside>
+</div>
+<footer>
+  <div class="in">
+    <span>Eco Scatter 5 documentation · screens from Blender 5.3 on Windows</span>
+    <span>Blender is a trademark of the Blender Foundation.</span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creating systems · Eco Scatter Docs</title>
+<meta name="description" content="Three ways to start a scatter, the gallery of presets, and the Systems list that keeps a whole plant community in order.">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html" aria-label="Eco Scatter docs home">
+    <svg viewBox="0 0 30 22" fill="none" stroke="#e9c46a" stroke-width="1.5" stroke-linejoin="round"><path d="M8 2 L2.5 18 H13.5 Z"/><path d="M19 5 L14.5 18 H23.5 Z"/><path d="M0 20.5 H30" stroke="#e7ede8"/></svg>
+    Eco Scatter <small>Docs</small>
+  </a>
+  <div class="spacer"></div>
+  <span class="ver">Eco Scatter <b>5</b> · Blender 5.2+</span>
+</header>
+<div class="layout">
+<aside class="sitenav" aria-label="Documentation"></aside>
+<main class="doc">
+<div class="pagehead"><span class="eyebrow">Build a scatter</span><h1>Creating systems</h1><p class="lead">Three ways to start a scatter, the gallery of presets, and the Systems list that keeps a whole plant community in order.</p><span class="num-bg">3</span></div>
+<section id="new">
+  <h2>The New System card</h2>
+  <p class="sub">Three ways to start: Density Scatter, Preset Scatter and the Biome Builder.</p>
+  <div class="where"><i></i><b>Sidebar</b> <span class="sep">›</span> <b>Eco Scatter</b> <span class="sep">›</span> <b>Scatter</b> <span class="sep">›</span> <b>New System</b></div>
+  <p>Once a surface has systems, the card folds to one line so the active system's settings start near the top. <span class="ui">Fold Creation Cards</span> in the preferences turns that off.</p>
+</section>
+
+<section id="density">
+  <h2>Density Scatter</h2>
+  <p class="sub">Choose the density before anything is made, and see what it will cost.</p>
+  <div class="ui-duo">
+    <div>
+      <p>Type the density in <b>/m²</b>, <b>/cm²</b>, <b>/ha</b> or <b>/km²</b>; switching the unit converts the number. The card shows the use-case that density suits, the surface area, the estimated count and the triangles. The estimate matches the real scatter: object scale, displaced terrain, clumps and spacing are all counted. The magic wand picks a density from the size of your models.</p>
+      <p>The two dropdowns choose a starting preset and the source of models:</p>
+      <dl class="opts">
+        <dt>Viewport Selection</dt><dd>The models selected in the viewport.</dd>
+        <dt>Collection</dt><dd>Every object in a collection.</dd>
+        <dt>Asset Browser</dt><dd>The assets selected in an open Asset Browser.</dd>
+      </dl>
+      <p><span class="ui">Scatter Object(s)</span> makes the system. Under it:</p>
+      <dl class="opts">
+        <dt>Manual</dt><dd>Makes a system and goes straight to the brushes (see <a href="manual-physics.html">Manual Mode</a>).</dd>
+        <dt>Quick</dt><dd>A pie menu (also <kbd>Shift</kbd> <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>W</kbd> in the 3D view): scatter, then drag to set the density live, with the count shown as you go.</dd>
+        <dt>Shelf</dt><dd>Opens the Eco Asset Shelf along the bottom of the 3D view. Click an asset to scatter it on the current surface, or drag it onto any mesh.</dd>
+      </dl>
+      <p>The cog beside each button holds its <a href="#oncreation">On Creation</a> options.</p>
+    </div>
+    <figure class="uishot"><div class="media"><img src="media/ui/sec_create.webp" alt="Density Scatter: 1 per m² on a 2 ha terrain, about 20,000 instances, before anything is made." loading="lazy"></div></figure>
+  </div>
+</section>
+
+<section id="preset">
+  <h2>Preset Scatter</h2>
+  <p class="sub">A gallery of 40 looks to start from.</p>
+  <div class="ui-duo flip">
+    <div>
+      <p>The presets come in families: Random, Even Spacing, Noise, Voronoi, Waves, Clumps, Rotation, Scale, Several Models, Nature and Special. Each preset brings its own density, so the result looks like its thumbnail. Step through them with the arrows, or click the thumbnail to see them all.</p>
+      <p><span class="ui">Match Asset Size</span> (on by default) measures your models and scales the preset to them. The thumbnails were made with a 0.30 m model, so a 3 m bush is scattered at a hundredth of the density, with clumps and patches ten times larger.</p>
+      <p>The <span class="ui">▾</span> menu saves the active system as a preset of your own, deletes your presets, hides built-in ones and opens the presets folder. An image with the same name as a preset's <code>.json</code> file becomes its thumbnail.</p>
+      <p>The <span class="ui">Biome Builder</span> row at the bottom starts a whole biome from your models: see <a href="biomes.html#builder">Biome Builder</a>.</p>
+    </div>
+    <figure class="uishot"><div class="media"><img src="media/ui/sec_preset.webp" alt="Preset Scatter, with Random Sparse picked, and the Biome Builder row underneath." loading="lazy"></div></figure>
+  </div>
+</section>
+
+<section id="oncreation">
+  <h2>On Creation options</h2>
+  <p class="sub">The cog beside each create button.</p>
+  <dl class="opts">
+    <dt>Surface</dt><dd>Scatter on the emitter, another object, or a whole collection of objects.</dd>
+    <dt>Show As</dt><dd>Start a new system as full models, bounds, points or a proxy.</dd>
+    <dt>Max Load</dt><dd>A ceiling on the new system's viewport count.</dd>
+    <dt>Future Mask</dt><dd>Start painting a density mask, use an existing one, or <b>Draw Area</b> / <b>Draw Path</b>: draw on the surface and the system fills what you drew, or follows it.</dd>
+    <dt>Link Assets</dt><dd>Link Asset Browser picks instead of appending them.</dd>
+  </dl>
+  <div class="note warn"><svg viewBox="0 0 24 24"><path d="M12 3 L22 20 H2 Z"/><path d="M12 10 V14 M12 17 V17.5"/></svg><p><b class="h">Safety</b>Eco Scatter asks first before a scatter estimated at over a million instances or 200 million triangles. Both limits are in the preferences. The <span class="ui">+</span> on the Systems list scatters the selection at 0.2 per m² at once; with nothing selected it makes an empty placeholder, shown as points, to give models later.</p></div>
+</section>
+
+<section id="list">
+  <h2>The Systems list</h2>
+  <p class="sub">One row per system on this surface, in order.</p>
+  <div class="ui-duo">
+    <div>
+      <p>A forest is several systems (canopy, understory, shrubs, ferns, grass), and they are ordered because a system can react to the ones above it.</p>
+      <dl class="opts">
+        <dt>Checkbox</dt><dd>Ticks the system for actions on several at once. Drag down the list to tick every row you pass; the box left of <span class="ui">Duplicate</span> ticks all or none.</dd>
+        <dt>Colour chip and name</dt><dd>Click the name to make it the active system, the one the settings below belong to. The chip is its colour in Solid view.</dd>
+        <dt>Count</dt><dd>The live instance count, after every filter and cull.</dd>
+        <dt>Icons</dt><dd>Star solos it, the lock locks every section, the monitor and camera show it in the viewport and render, the cube draws it as bounding boxes. A snowflake marks a frozen system. Locks, bounds and checkboxes also work with a drag.</dd>
+      </dl>
+      <p><kbd>Shift</kbd>-click, <kbd>Ctrl</kbd>-click and <kbd>Alt</kbd>-click select, select a range and solo; double-click renames. Right-click a row for the rest: Rename, Description, Duplicate, Copy and Paste Settings, Lock All Sections, Show Scatter Engine and Delete. <span class="ui-path">List Options<span class="sep">›</span>Row Icons</span> chooses which icons the rows show.</p>
+    </div>
+    <figure class="uishot"><div class="media"><img src="media/ui/main_overview.webp" alt="Seven systems on one terrain, the active one highlighted." loading="lazy"></div></figure>
+  </div>
+
+  <h3>Groups</h3>
+  <p>Groups file systems together, and they nest. A group's eye and camera cover everything inside it. Click a group's name to make it the active group: new scatters and biomes then land in it until you click it again or click a system. Double-click to rename. A group's menu adds subgroups, moves it, ungroups it (nothing is deleted), saves it as a biome, and gives it a <span class="ui">Succession</span> slider: at 0 % bare ground with pioneers only, at 100 % closed old growth.</p>
+
+  <h3>Under the list</h3>
+  <p>The active system's <span class="ui">Growth Form</span>, the group it is in, the gizmo button (Distance Gizmos on or off) and the System menu (the arrow): Rename, Description, Lock / Unlock All Sections, Show Scatter Engine, Freeze, Copy and Paste Settings, Paste Some Sections and the presets.</p>
+</section>
+
+<section id="batch">
+  <h2>Changing several systems at once</h2>
+  <dl class="opts">
+    <dt>Batch Edit</dt><dd>Hold <kbd>Alt</kbd> while you change any setting and the change goes to every ticked system too. The link button at the end of the list toolbar does the same without holding Alt. Seeds, models, surfaces and painted points are never copied, nor a locked section.</dd>
+    <dt>Copy To</dt><dd>At the bottom of some sections; with <span class="ui">Paste Some Sections</span> it pushes settings across.</dd>
+    <dt>List Options</dt><dd>Randomizes the ticked systems' seeds, switches Bounds for them, freezes or unfreezes every system, shows descriptions under the rows, and removes all systems.</dd>
+    <dt><kbd>Shift</kbd> <kbd>Ctrl</kbd> <kbd>Q</kbd></dt><dd>Pops the list up over the viewport (<kbd>Delete</kbd> removes, <kbd>Ctrl</kbd> <kbd>G</kbd> groups, <kbd>Alt</kbd> <kbd>G</kbd> ungroups).</dd>
+  </dl>
+  <p>In local view (<kbd>/</kbd>) each row gets a magnifier that brings that system in or out. <span class="ui">Show Scatter Engine</span> opens the system's node tree in a node editor pinned to it. The engine is laid out in labelled columns, one per feature, in the order they run.</p>
+  <figure class="wide"><div class="media"><span class="badge"><i></i>Clip</span><video src="media/clips/several-systems.mp4" poster="media/clips/several-systems.jpg" autoplay muted loop playsinline preload="metadata"></video></div></figure>
+
+</section>
+
+<section id="gizmos">
+  <h2>Distance gizmos</h2>
+  <p class="sub">See and drag every distance in the viewport.</p>
+  <figure class="wide"><div class="media"><img src="media/views/gizmo.webp" alt="Proximity&#x27;s ring round the house: its outline plus the 6 m distance, with the handle. Drag the handle to change the distance." loading="lazy"></div></figure>
+  <p>The active system's distances show as rings with a handle to drag. Proximity and Influence rings sit round their object; Cull Distance, Density Fade, Shrink With Distance and Distance LOD round the controller; Min Distance at the 3D cursor. Density Fade and Shrink With Distance shade the band between their Start and End rings, and their labels say what the fade comes to at each ring ("100%" and "25%", or "×1.00" and "×0.30"). <kbd>Ctrl</kbd> snaps, right-click cancels, <kbd>Ctrl</kbd> <kbd>Z</kbd> undoes a drag.</p>
+</section>
+
+<nav class="pager" aria-label="Pages"></nav>
+</main>
+<aside class="toc" aria-label="On this page"></aside>
+</div>
+<footer>
+  <div class="in">
+    <span>Eco Scatter 5 documentation · screens from Blender 5.3 on Windows</span>
+    <span>Blender is a trademark of the Blender Foundation.</span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

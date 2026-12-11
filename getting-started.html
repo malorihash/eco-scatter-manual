@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · Eco Scatter Docs</title>
+<meta name="description" content="Where Eco Scatter lives, how a first scatter is made, and the handful of ideas every setting in the add-on follows.">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html" aria-label="Eco Scatter docs home">
+    <svg viewBox="0 0 30 22" fill="none" stroke="#e9c46a" stroke-width="1.5" stroke-linejoin="round"><path d="M8 2 L2.5 18 H13.5 Z"/><path d="M19 5 L14.5 18 H23.5 Z"/><path d="M0 20.5 H30" stroke="#e7ede8"/></svg>
+    Eco Scatter <small>Docs</small>
+  </a>
+  <div class="spacer"></div>
+  <span class="ver">Eco Scatter <b>5</b> · Blender 5.2+</span>
+</header>
+<div class="layout">
+<aside class="sitenav" aria-label="Documentation"></aside>
+<main class="doc">
+<div class="pagehead"><span class="eyebrow">Getting started</span><h1>Getting started</h1><p class="lead">Where Eco Scatter lives, how a first scatter is made, and the handful of ideas every setting in the add-on follows.</p><span class="num-bg">2</span></div>
+<section id="where">
+  <h2>Where Eco Scatter lives</h2>
+  <p class="sub">Everything is in one tab of the 3D Viewport's sidebar.</p>
+  <div class="where"><i></i><b>3D Viewport</b> <span class="sep">›</span> <b>Sidebar (N)</b> <span class="sep">›</span> <b>Eco Scatter</b></div>
+  <div class="ui-duo">
+    <div>
+      <p>Move the mouse over the 3D Viewport and press <kbd>N</kbd> to open the sidebar. Then click the vertical <span class="ui">Eco Scatter</span> tab on its right edge. The tab holds three panels:</p>
+      <dl class="opts">
+        <dt>Biomes</dt><dd>The biome library, <span class="ui">Open Biomes</span> for the manager window, and <span class="ui">Create Biome…</span> to save your own.</dd>
+        <dt>Scatter</dt><dd>The surface you scatter on, the cards that make new systems, the list of systems, and the settings of the active one. Under it sit <span class="ui">Performance Budget</span>, <span class="ui">Export</span>, <span class="ui">Extras</span> and <span class="ui">Optimize</span>.</dd>
+        <dt>Weather</dt><dd>Scene wind, rain, snowfall and snow cover.</dd>
+      </dl>
+      <p>Creating a system never moves your model or changes your surface. Each scatter lives on its own object in an <em>Eco Scatter</em> collection, and nothing is baked: every setting stays live.</p>
+      <div class="note tip"><svg viewBox="0 0 24 24"><path d="M9 18 H15 M10 21 H14"/><path d="M12 3 C8 3 6 6 6 9 C6 12 9 13 9 16 H15 C15 13 18 12 18 9 C18 6 16 3 12 3 Z"/></svg><p><b class="h">Search the sidebar</b>In Blender 5.3, <kbd>Ctrl</kbd> <kbd>F</kbd> over the sidebar searches every Eco Scatter setting across all tabs, folded cards included.</p></div>
+    </div>
+    <figure class="uishot"><div class="media"><img src="media/ui/main_overview.webp" alt="The Scatter panel: the emitter at the top, the folded New System and Roads &amp;amp; Paths cards, seven systems, the active system&#x27;s growth form, then the settings tabs." loading="lazy"></div></figure>
+  </div>
+</section>
+
+<section id="first">
+  <h2>Your first scatter</h2>
+  <p class="sub">Pick a surface, pick a model, press one button.</p>
+  <figure class="wide"><div class="media"><span class="badge"><i></i>Clip</span><video src="media/clips/first-scatter.mp4" poster="media/clips/first-scatter.jpg" autoplay muted loop playsinline preload="metadata"></video></div></figure>
+  <ol class="steps">
+    <li><b>Choose the surface</b>Select the ground you want to scatter on. It becomes the <span class="ui">Emitter</span> at the top of the panel. Press the pin beside it to keep it while you select other things, or use the eyedropper to pick a surface straight from the viewport.</li>
+    <li><b>Choose the models</b>Select the model or models to scatter. Open the <span class="ui">Density Scatter</span> card, check the density and the estimated count, then press <span class="ui">Scatter Object(s)</span>.</li>
+    <li><b>Pick a growth form</b>Choose one from the dropdown under the Systems list. That one choice sets a sensible density, size range, spacing, habitat and wind, so a tree lands as a tree rather than as grass.</li>
+  </ol>
+  <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11 V16 M12 7.5 V8"/></svg><p><b class="h">Real square metres</b>Densities are counted per real square metre (or cm², hectare, km²), whatever the scene's Unit Scale.</p></div>
+</section>
+
+<section id="forms">
+  <h2>Growth forms</h2>
+  <p class="sub">A starting point, not a cage: change anything afterwards.</p>
+  <dl class="opts">
+    <dt>Canopy Tree</dt><dd>Sparse, large, upright, wide spacing, wants sun.</dd>
+    <dt>Understory Tree</dt><dd>Denser and smaller, prefers shade.</dd>
+    <dt>Shrub</dt><dd>Mid density, some lean, mild sun preference.</dd>
+    <dt>Herb · Grass</dt><dd>High to very high density, no spacing, bends in the wind.</dd>
+    <dt>Fern · Moss · Vine</dt><dd>Shade and moisture lovers, low and soft.</dd>
+    <dt>Rock · Debris · Leaves</dt><dd>No wind, a wide size range, free rotation.</dd>
+  </dl>
+  <p>The arrow beside the dropdown applies the growth form again, which resets the settings it controls. The growth form also chooses the wind's plant type (see <a href="wind.html">Wind</a>) and the defaults for <a href="filters.html#habitat">Habitat</a>.</p>
+</section>
+
+<section id="tabs">
+  <h2>How the settings work</h2>
+  <p class="sub">Five tabs, each answering one question about the active system.</p>
+  <dl class="opts">
+    <dt>Distribute</dt><dd>Where the points go: <a href="distribute.html">Distribution, Curves</a>.</dd>
+    <dt>Transform</dt><dd>How they are posed: <a href="transform.html">Rotation, Scale, Transform, Edits</a>.</dd>
+    <dt>Filters</dt><dd>What removes them: <a href="filters.html">Culling Masks, Topography, Pattern, Habitat</a>.</dd>
+    <dt>Ecosystem</dt><dd>What they react to: <a href="ecosystem.html">Proximity, Outskirt, Influence</a>.</dd>
+    <dt>Look</dt><dd>What they look like: <a href="look.html">Instancing, Display As, Distance LOD</a>, <a href="wind.html">Wind</a>, <a href="environment-weather.html">Environment</a>.</dd>
+  </dl>
+  <p><span class="ui">All</span> shows every section in one list. <span class="ui">Tab Names</span> in the preferences writes the tab names out instead of icons.</p>
+
+  <h3>Section headers</h3>
+  <p>A checkbox in a section's header switches it on. While it is off, the card shows one line: <em>Off: tick the box above</em>. The cog at the right of the header opens the section's menu:</p>
+  <ul>
+    <li><b>Copy / Paste / Reset</b> the section, or apply a preset to it.</li>
+    <li><b>Lock</b>: copy, paste, presets and batch edits leave a locked section alone.</li>
+    <li><b>Synchronize</b>: edit the section on one system and every synchronized system follows.</li>
+  </ul>
+
+  <h3>Warnings</h3>
+  <p>A setting that is switched on but doing nothing is listed in red, in its section, with a warning icon on its tab and header. Examples: a mask with no image, a slope band nothing satisfies, a fade with no controller. The folded box above the tabs (<em>N settings having no effect</em>) lists them all in one place.</p>
+
+  <h3>Solid, Rendered and F12</h3>
+  <p>Every feature that saves time in the viewport has three icons: the <b>Solid</b> viewport, a viewport in <b>Rendered</b> shading, and the <b>F12</b> render. Use them to keep a forest light while you work in Solid view and full in a Rendered one, or to test-render with a stand-in. They appear on Viewport %, Max Load, the camera culls, Occlusion Cull, Density Fade, Viewport Display, Display As, Distance LOD and Preview Area.</p>
+  <figure class="wide"><div class="compare"><img src="media/views/solid.webp" alt="Solid" loading="lazy"><div class="after"><img src="media/views/rendered.webp" alt="Rendered" loading="lazy"></div><div class="bar"></div><div class="knob"></div><span class="lab l">Solid</span><span class="lab r">Rendered</span></div></figure>
+
+</section>
+
+<section id="falloff">
+  <h2>Falloff shapes, the graph and noise</h2>
+  <p class="sub">Every fade in the add-on works the same way.</p>
+  <p>Every fade with a <span class="ui">Shape</span> menu (sixteen of them) has eleven built-in shapes, a <span class="ui">Bias</span>, and <span class="ui">Custom</span>. The shapes: <b>Linear</b>, <b>Smooth</b>, <b>Ease In</b>, <b>Ease Out</b>, <b>Ease In-Out</b> (the S-curve), <b>Exponential</b>, <b>Step</b> (a hard edge half way across; Bias moves the edge), <b>Plateau</b> (full effect early, then flat), <b>Late Start</b> (nothing until the last third), <b>Bump</b> (strongest in the middle) and <b>Stairs</b> (three even steps). Custom opens a graph under the row for drawing your own curve. <b>Start</b> on the right is where the transition begins; <b>End</b> on the left is where it has fully faded. The row under the graph starts the drawing from a ready-made curve, reverses it or flips it.</p>
+  <p>Every transition also has a <span class="ui">Noise</span> slider. Above 0 its edge wanders in and out with a noise pattern, by about half the transition at 1, with its own Scale and Seed. A clearing then has a ragged, natural edge instead of a perfect circle.</p>
+  <figure class="wide"><div class="compare"><img src="media/views/fallnoise_off.webp" alt="No noise" loading="lazy"><div class="after"><img src="media/views/fallnoise_on.webp" alt="Falloff Noise 1" loading="lazy"></div><div class="bar"></div><div class="knob"></div><span class="lab l">No noise</span><span class="lab r">Falloff Noise 1</span></div></figure>
+</section>
+
+<section id="masks">
+  <h2>Feature masks</h2>
+  <p class="sub">Limit one feature to part of the surface.</p>
+  <p>These features have a <span class="ui">Mask</span> row: Wind, Random Rotation, Football Field, Pattern, Push Along Normal, Relax and Random Offset, Proximity's Tilt Away and Influence's leans. White is the full effect, black none.</p>
+  <dl class="opts">
+    <dt>Paint</dt><dd>A vertex group or a colour attribute (choose its channel). The paint buttons give each feature its own group; the list button uses a weight or colour the surface already has.</dd>
+    <dt>Image</dt><dd>An image on one of the surface's UV maps, by channel. <span class="ui">Generate</span> beside it makes one (see <a href="export-extras.html#mapgen">Generate Map</a>).</dd>
+    <dt>Noise</dt><dd>Patches with no painting: Scale, Seed, Threshold (how much is left) and Sharpness.</dd>
+  </dl>
+  <p><span class="ui">Invert</span> swaps where the mask acts; <span class="ui">Strength</span> sets how much it limits the feature.</p>
+  <figure class="wide"><div class="compare"><img src="media/views/featmask_off.webp" alt="No mask" loading="lazy"><div class="after"><img src="media/views/featmask_on.webp" alt="Random Rotation mask: Noise" loading="lazy"></div><div class="bar"></div><div class="knob"></div><span class="lab l">No mask</span><span class="lab r">Random Rotation mask: Noise</span></div></figure>
+</section>
+
+<section id="language">
+  <h2>Your language</h2>
+  <p>Eco Scatter follows Blender's own language (<span class="ui-path">Preferences<span class="sep">›</span>Interface<span class="sep">›</span>Language</span>) and its <em>Translate Interface / Tooltips</em> switches. It ships French, German, Spanish and Simplified Chinese.</p>
+  <p>Each language is a two-column <code>.csv</code> in the add-on's <code>i18n</code> folder. A file with the same name in an <code>i18n</code> folder in Eco Scatter's user folder replaces single lines and survives updates. A new file named after Blender's language code adds a language. Keep every <code>%s</code> / <code>%d</code> where the English has it: a line that changes them is ignored.</p>
+</section>
+
+<nav class="pager" aria-label="Pages"></nav>
+</main>
+<aside class="toc" aria-label="On this page"></aside>
+</div>
+<footer>
+  <div class="in">
+    <span>Eco Scatter 5 documentation · screens from Blender 5.3 on Windows</span>
+    <span>Blender is a trademark of the Blender Foundation.</span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

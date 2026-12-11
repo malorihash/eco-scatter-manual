@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preferences & help · Eco Scatter Docs</title>
+<meta name="description" content="The settings worth knowing, every shortcut, and answers to the questions that come up most.">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html" aria-label="Eco Scatter docs home">
+    <svg viewBox="0 0 30 22" fill="none" stroke="#e9c46a" stroke-width="1.5" stroke-linejoin="round"><path d="M8 2 L2.5 18 H13.5 Z"/><path d="M19 5 L14.5 18 H23.5 Z"/><path d="M0 20.5 H30" stroke="#e7ede8"/></svg>
+    Eco Scatter <small>Docs</small>
+  </a>
+  <div class="spacer"></div>
+  <span class="ver">Eco Scatter <b>5</b> · Blender 5.2+</span>
+</header>
+<div class="layout">
+<aside class="sitenav" aria-label="Documentation"></aside>
+<main class="doc">
+<div class="pagehead"><span class="eyebrow">The scene</span><h1>Preferences & help</h1><p class="lead">The settings worth knowing, every shortcut, and answers to the questions that come up most.</p><span class="num-bg">15</span></div>
+<section id="prefs">
+  <h2>Preferences</h2>
+  <p class="sub">How the panels behave, a few defaults, and what each create button starts new systems with.</p>
+  <div class="where"><i></i><b>Edit</b> <span class="sep">›</span> <b>Preferences</b> <span class="sep">›</span> <b>Add-ons</b> <span class="sep">›</span> <b>Eco Scatter · or · Enter Manager</b> <span class="sep">›</span> <b>Preferences</b></div>
+  <div class="ui-duo">
+    <div>
+      <p>The settings sit in boxes, in this order:</p>
+      <dl class="opts">
+        <dt>Workflow</dt><dd><span class="ui">Emitter Swapping</span>: how the panels move from one emitter to another. <b>Pin</b> follows the active object until you pin it, <b>Pointer</b> is an object field with an eyedropper, <b>Menu</b> lists every emitter in the scene. <span class="ui">Hide System Objects</span> also hides a system's object when you hide the system in a list, so the Outliner agrees.</dd>
+        <dt>Interface</dt><dd><span class="ui">Inert-Setting Warnings</span> flags settings that are on but can do nothing (a proximity target with no geometry, a Min above its Max). <span class="ui">Explanatory Hints</span> shows the grey how-to notes under the controls; they are in the tooltips either way. <span class="ui">Fold Creation Cards</span> folds Density and Preset Scatter into one New System card once a surface has systems. <span class="ui">Tab Names</span> names every settings tab instead of showing icons. <span class="ui">Button Effects</span> plays a short effect across the field a wand button sets. <span class="ui">Thumbnail Size</span> sizes the biome browser's previews.</dd>
+        <dt>Scatter Defaults</dt><dd><span class="ui">Density Multiplier</span> scales a growth form's density when its defaults are applied. <span class="ui">Default Falloff</span> is the shape new systems use for Proximity and Influence. <span class="ui">Solid-View Colors On Create</span> switches a Solid viewport to Object colour when you scatter, so each system shows in its list colour. <span class="ui">Live Color Sync Handler</span> keeps those colours matched to the chips. <span class="ui">Detached Systems</span> gives new systems their own object instead of a modifier on the surface; the scatter is the same.</dd>
+        <dt>Relations &amp; Performance</dt><dd><span class="ui">Relations Refresh</span> sets how often Proximity and Influence targets are re-read after a system changes: lower is snappier, higher is cheaper on huge scatters. <span class="ui">Verbose Console Logging</span> prints diagnostics. <span class="ui">Engine cache</span> › <span class="ui">Clear</span> is safe; the cache is rebuilt when needed.</dd>
+        <dt>Display As Proxies · Pattern Preview</dt><dd><span class="ui">Low-Poly Ratio</span> is the share of triangles <em>Build Low-Poly</em> keeps. <span class="ui">Live Pattern Preview</span> and <span class="ui">Preview Resolution</span> control the pattern painted on the surface.</dd>
+        <dt>Auto-Bounds</dt><dd>With <span class="ui">Auto-Bounds Warnings</span> on, a system whose model triangles × instances pass the <span class="ui">Auto-Bounds Limit</span> asks whether to show its models as bounding boxes.</dd>
+        <dt>Surface Guard</dt><dd><span class="ui">Guard Growing Surfaces</span>: when a surface grows (scaled, edited, faces added) and a system on it passes the Instance or Triangle limit, that system is thinned in the viewport, with a message and a Restore button. The render is never changed.</dd>
+        <dt>On Creation</dt><dd>One box each for Density Scatter, Manual Scatter and Quick Scatter, the same options as the gear beside each button: surface, <span class="ui">Show As</span>, <span class="ui">Viewport %</span>, <span class="ui">Hide While Editing Surface</span>, <span class="ui">Max Load</span>, <span class="ui">Min Distance</span>, <span class="ui">Random Seed</span>, the Future Mask and <span class="ui">Link Instead Of Append</span>. The Safety part has <span class="ui">Ask Before Heavy Scatters</span> with its <span class="ui">Instances Above</span> and <span class="ui">Triangles Above</span> limits.</dd>
+        <dt>Shortcuts</dt><dd>Turn the add-on's keys on or off and rebind them.</dd>
+        <dt>Settings File</dt><dd><span class="ui">Export Settings…</span> and <span class="ui">Import Settings…</span> save every Eco Scatter preference to a file and bring it back, for a new PC or a clean install. In the manager they are the Export and Import buttons in the left column.</dd>
+      </dl>
+    </div>
+    <figure class="uishot" style="max-width:420px"><div class="media"><img src="media/install/manager-preferences.webp" alt="Eco Scatter preferences in the manager" loading="lazy"></div></figure>
+  </div>
+</section>
+
+<section id="shortcuts">
+  <h2>Shortcuts</h2>
+  <table class="kv">
+    <tr><th>Keys</th><th>What it does</th></tr>
+    <tr><td><kbd>N</kbd></td><td>Open the sidebar (mouse over the 3D Viewport).</td></tr>
+    <tr><td><kbd>Shift</kbd> <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>W</kbd></td><td>The Quick Scatter pie in the 3D Viewport; in the File Browser (the Asset Browser), Quick Scatter with the picked assets.</td></tr>
+    <tr><td><kbd>Shift</kbd> <kbd>Ctrl</kbd> <kbd>Q</kbd></td><td>The Systems list over the viewport.</td></tr>
+    <tr><td><kbd>Ctrl</kbd> <kbd>Tab</kbd></td><td>Into and out of Manual Mode.</td></tr>
+    <tr><td><kbd>F</kbd> · <kbd>Shift</kbd> <kbd>F</kbd> · <kbd>Ctrl</kbd> <kbd>F</kbd></td><td>Brush radius, strength and Spray flow, in Manual Mode.</td></tr>
+    <tr><td><kbd>1</kbd>–<kbd>8</kbd>, <kbd>[</kbd> <kbd>]</kbd>, <kbd>Space</kbd>, <kbd>O</kbd></td><td>Physics Mode: pick a brush, brush size, pause, state colours.</td></tr>
+    <tr><td><kbd>Alt</kbd> (held)</td><td>Batch Edit: change every ticked system with the active one.</td></tr>
+    <tr><td><kbd>Alt</kbd>-click</td><td>Step buttons and Remove on every ticked system; Alt-click <span class="ui">+</span> uses the selection as the surface.</td></tr>
+    <tr><td><kbd>Ctrl</kbd> <kbd>F</kbd> (sidebar)</td><td>Search the sidebar (Blender 5.3), across every tab.</td></tr>
+  </table>
+</section>
+
+<section id="faq">
+  <h2>Questions that come up</h2>
+  <div class="faq">
+    <details><summary>Nothing appeared when I pressed Scatter.<small>The emitter may have followed your selection.</small></summary><div class="a"><p>Check the emitter at the top is the surface you meant. Unless it is pinned, it follows your selection, so picking the model can change it. Pin the surface first, then select the models.</p></div></details>
+    <details><summary>The instance count is zero.<small>Something filters everything out.</small></summary><div class="a"><p>Usually a slope or altitude band nothing satisfies, or a mask that reads black. The red lines in the sections, and the <em>settings having no effect</em> box above the tabs, name it.</p></div></details>
+    <details><summary>Instances are lying on their sides.</summary><div class="a"><p><span class="ui">Align to Normal</span> is at 1, so they stand perpendicular to a steep surface. Trees want it at 0.</p></div></details>
+    <details><summary>Everything is the same model, although the collection has several.</summary><div class="a"><p>Check the percentages in Instancing; <span class="ui">Equal Split</span> evens them out. An eye that is off hides a model.</p></div></details>
+    <details><summary>Changing a setting does nothing.</summary><div class="a"><p>Check which system is active: the settings belong to the highlighted row. A section with a header checkbox has to be switched on. A frozen system is greyed out until you unfreeze it, and a locked section ignores pasting and presets.</p></div></details>
+    <details><summary>Density Fade, LOD or a distance starts in the wrong place.</summary><div class="a"><p>They measure from a controller (<span class="ui-path">Optimize<span class="sep">›</span>Controllers</span>), or from the world origin when there is none. FOV Cull and Occlusion Cull need a camera in Controller 1. The distance gizmos show where each distance is measured from.</p></div></details>
+    <details><summary>Something off-camera is missing from the render.</summary><div class="a"><p>With the F12 icon of <span class="ui">Camera Culls In</span> ticked (in Optimize), off-camera instances are not rendered, nor their shadows and reflections. Untick it; it is off by default.</p></div></details>
+    <details><summary>The viewport is too slow to work in.</summary><div class="a"><p>Drop Global Viewport % first. Then Scan Scene in the Performance Budget and use its fixes on whatever is at the top, and freeze the layers you have finished. Renders are unaffected.</p></div></details>
+    <details><summary>I cannot paint a mask: "too few vertices".</summary><div class="a"><p>A mask lives on vertices. Press <span class="ui">Add Detail</span> in Culling Masks, or use an Image or Noise mask instead.</p></div></details>
+    <details><summary>Export produced nothing, or far too little.</summary><div class="a"><p>It reads the viewport result. Set Viewport % back to 100 % and switch off the culls before exporting.</p></div></details>
+    <details><summary>Rain or snow renders almost empty on a farm.</summary><div class="a"><p>It was not baked. Bake it in the Weather panel, or turn on Start Full.</p></div></details>
+    <details><summary>The Environment look doesn't show.</summary><div class="a"><p>It shows in Material Preview and Rendered, not in Solid view. Check the surface is enabled in its Environment card, and that the effect is above 0. Puddles also need <span class="ui">Ground</span> on.</p></div></details>
+    <details><summary>A file from an older version looks different after updating.</summary><div class="a"><p>Systems update themselves when an older file opens, keeping every setting. Save before installing, restart Blender after installing, then reopen the file. A system frozen in an older version opens live: freeze it again. Wind from before the physical wind is converted and will move differently.</p></div></details>
+  </div>
+  <p style="margin-top:22px">Install problems (the zip, versions, two copies, the System Console, a clean test profile) are covered in <a href="installation.html#help">Installation › Troubleshooting</a>.</p>
+</section>
+
+<nav class="pager" aria-label="Pages"></nav>
+</main>
+<aside class="toc" aria-label="On this page"></aside>
+</div>
+<footer>
+  <div class="in">
+    <span>Eco Scatter 5 documentation · screens from Blender 5.3 on Windows</span>
+    <span>Blender is a trademark of the Blender Foundation.</span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

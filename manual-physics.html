@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual & Physics Mode · Eco Scatter Docs</title>
+<meta name="description" content="Paint instances exactly where you want them, or drop them and let them fall, roll and pile up for real.">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html" aria-label="Eco Scatter docs home">
+    <svg viewBox="0 0 30 22" fill="none" stroke="#e9c46a" stroke-width="1.5" stroke-linejoin="round"><path d="M8 2 L2.5 18 H13.5 Z"/><path d="M19 5 L14.5 18 H23.5 Z"/><path d="M0 20.5 H30" stroke="#e7ede8"/></svg>
+    Eco Scatter <small>Docs</small>
+  </a>
+  <div class="spacer"></div>
+  <span class="ver">Eco Scatter <b>5</b> · Blender 5.2+</span>
+</header>
+<div class="layout">
+<aside class="sitenav" aria-label="Documentation"></aside>
+<main class="doc">
+<div class="pagehead"><span class="eyebrow">By hand</span><h1>Manual & Physics Mode</h1><p class="lead">Paint instances exactly where you want them, or drop them and let them fall, roll and pile up for real.</p><span class="num-bg">12</span></div>
+<section id="manual">
+  <h2>Manual Mode</h2>
+  <p class="sub">Paint instances exactly where you want them.</p>
+  <div class="where"><i></i><b>Distribution</b> <span class="sep">›</span> <b>Manual Mode · or · Density Scatter</b> <span class="sep">›</span> <b>Manual</b></div>
+  <figure class="wide"><div class="media"><span class="badge"><i></i>Clip</span><video src="media/clips/manual-mode.mp4" poster="media/clips/manual-mode.jpg" autoplay muted loop playsinline preload="metadata"></video></div></figure>
+  <p>Everything else (scale, rotation, wind, habitat) still applies to what you paint. Switch <span class="ui">Manual Mode</span> on in Distribution, or press <span class="ui">Manual</span> on the Density Scatter card. <kbd>Ctrl</kbd> <kbd>Tab</kbd> goes in and out of the mode, which has its own header and toolbar, like sculpting; <span class="ui">Exit</span> and <kbd>Esc</kbd> leave it. Painted points stay on their surface when it moves, turns or scales, on the emitter or any surface the system scatters on.</p>
+  <h3>Brushes</h3>
+  <dl class="opts">
+    <dt>Add</dt><dd>Spray, Spray Align, Dot, Pose, Path, Chain, Spatter, Line, Lasso Fill, Clone.</dd>
+    <dt>Remove</dt><dd>Erase, Dilute (thin to Min Distance), Lasso Erase.</dd>
+    <dt>Move</dt><dd>Move, Free Move, Push (<kbd>Ctrl</kbd>: a straight bar that ploughs), Attract (<kbd>Ctrl</kbd>: repulse), Split, Turbulence, Relax, Drop Down, Manipulator.</dd>
+    <dt>Rotate</dt><dd>Spin, Normal Align, Tangent Align, Random Rotation, Rotation Settings.</dd>
+    <dt>Scale</dt><dd>Grow / Shrink (<kbd>Ctrl</kbd> shrinks), Scale Settings.</dd>
+    <dt>Instances</dt><dd>Instance Index: give points a chosen model.</dd>
+  </dl>
+  <h3>While painting</h3>
+  <ul>
+    <li><b>Dots show the next dab.</b> Green dots are the points the next click adds, exactly where they will land (Min Distance included); red dots are the points it will remove.</li>
+    <li><kbd>F</kbd> drags the radius, <kbd>Shift</kbd> <kbd>F</kbd> the strength and <kbd>Ctrl</kbd> <kbd>F</kbd> the Spray brush's Flow: move the mouse, then click to keep or right-click to go back. Pen pressure can drive radius, flow and size. For the brushes <kbd>Ctrl</kbd> turns round, arrows show which way they act and the circle turns orange while Ctrl is held.</li>
+    <li>The header sets how new points start: upright or on the surface, a random lean, a turn, aligned to the stroke, a size.</li>
+    <li>The <span class="ui">Instances</span> menu lists the system's models with a tick and a probability. With <em>Manual Indexing</em> on, new points take a model from that list. <em>Sync Asset Browser</em> paints with whatever is selected in an open Asset Browser.</li>
+    <li>The <span class="ui">Points</span> menu drops points to the surface, re-assigns surfaces, frames, clears, and imports a CSV. The <span class="ui">Systems</span> menu switches between manual systems.</li>
+    <li>Red buttons in the header flag points that need fixing (orphans, invalid models, points on a hidden model) and fix them in one click.</li>
+  </ul>
+</section>
+
+<section id="convert">
+  <h2>Convert To Manual and Import CSV</h2>
+  <p><span class="ui">Convert To Manual</span> (the pencil beside Manual Mode, or the System menu) turns a procedural system into painted points that look the same: every instance keeps its place, surface, turn, size and model. The settings that would move them again are switched off and kept; <span class="ui">Back To Procedural</span> switches them back on, and the system scatters exactly as it did.</p>
+  <p><span class="ui">Import CSV</span> reads point files (Eco Scatter's own Point CSV, and the common location / rotation / scale column layouts of other scatter tools) into a new manual system, or adds to or replaces the active one.</p>
+</section>
+
+<section id="physics">
+  <h2>Physics Mode</h2>
+  <p class="sub">Drop instances and let them fall, roll and pile up.</p>
+  <div class="where"><i></i><b>Distribution</b> <span class="sep">›</span> <b>Physics Mode</b></div>
+  <figure class="wide"><div class="media"><span class="badge"><i></i>Clip</span><video src="media/clips/physics-mode.mp4" poster="media/clips/physics-mode.jpg" autoplay muted loop playsinline preload="metadata"></video></div></figure>
+  <p>In a system's Distribution section, under Manual Mode, there is a <span class="ui">Physics Mode</span> switch. Tick it and the procedural scatter makes way, as with Manual Mode: you start from an empty surface (or from whatever you painted before). Pick a brush in its tool grid and the simulation starts.</p>
+  <dl class="opts">
+    <dt>1 Spray</dt><dd>Hold to drop new instances from above the cursor.</dd>
+    <dt>2 Place</dt><dd>Click to drop one.</dd>
+    <dt>3 Push</dt><dd>A ball under the cursor shoves instances along.</dd>
+    <dt>4 Attract</dt><dd>Pulls them into a heap (<kbd>Ctrl</kbd> pushes them apart).</dd>
+    <dt>5 Explode</dt><dd>Blasts them outward when you let go.</dd>
+    <dt>6 Shake</dt><dd>The ground trembles, so piles settle and spread.</dd>
+    <dt>7 Erase</dt><dd>Removes what is under the brush.</dd>
+    <dt>8 Freeze</dt><dd>Pins them where they are; they still block the others (<kbd>Ctrl</kbd> frees them).</dd>
+  </dl>
+  <ul>
+    <li><kbd>[</kbd> and <kbd>]</kbd> change the brush size (or <kbd>Ctrl</kbd> + mouse wheel), <kbd>Shift</kbd> + <kbd>[</kbd> <kbd>]</kbd> its strength. <kbd>Space</kbd> pauses, <kbd>O</kbd> turns the state colours on and off.</li>
+    <li><kbd>Esc</kbd> (or Enter, right-click, or <span class="ui">Done</span>) ends the session and keeps the work. One <kbd>Ctrl</kbd> <kbd>Z</kbd> afterwards undoes the whole session.</li>
+    <li>With <em>State Colours</em> each instance is outlined: green while it moves, pale green at rest, dark green frozen.</li>
+    <li>Settings: <em>Shape</em> (Hull, Box or Sphere), <em>Speed</em>, <em>Quality</em>, <em>Other Systems</em>, and the brush's Radius, Strength, Rate and Drop Height. They act at once while it runs.</li>
+  </ul>
+  <p><span class="ui">Other Systems</span> lets the visible instances of your other systems count as solid ground, so logs can land on another system's rocks. Untick Physics Mode and the procedural scatter comes back, its settings as they were. Physics Mode and Manual Mode share the same painted points, so you can nudge one stone with Manual Mode's brushes and go back.</p>
+  <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11 V16 M12 7.5 V8"/></svg><p><b class="h">Drop an existing scatter</b>For a procedural system, the small button beside the Physics Mode switch opens a dialog (Height, Stagger, Tumble, Colliders, Other Systems) and drops the existing scatter live. The drop runs on its own; your scene's rigid bodies, frame and objects are never touched.</p></div>
+</section>
+
+<nav class="pager" aria-label="Pages"></nav>
+</main>
+<aside class="toc" aria-label="On this page"></aside>
+</div>
+<footer>
+  <div class="in">
+    <span>Eco Scatter 5 documentation · screens from Blender 5.3 on Windows</span>
+    <span>Blender is a trademark of the Blender Foundation.</span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filters · Eco Scatter Docs</title>
+<meta name="description" content="Everything that removes or thins instances: masks, the shape of the ground, texture patterns and living conditions.">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html" aria-label="Eco Scatter docs home">
+    <svg viewBox="0 0 30 22" fill="none" stroke="#e9c46a" stroke-width="1.5" stroke-linejoin="round"><path d="M8 2 L2.5 18 H13.5 Z"/><path d="M19 5 L14.5 18 H23.5 Z"/><path d="M0 20.5 H30" stroke="#e7ede8"/></svg>
+    Eco Scatter <small>Docs</small>
+  </a>
+  <div class="spacer"></div>
+  <span class="ver">Eco Scatter <b>5</b> · Blender 5.2+</span>
+</header>
+<div class="layout">
+<aside class="sitenav" aria-label="Documentation"></aside>
+<main class="doc">
+<div class="pagehead"><span class="eyebrow">Build a scatter · Filters tab</span><h1>Filters</h1><p class="lead">Everything that removes or thins instances: masks, the shape of the ground, texture patterns and living conditions.</p><span class="num-bg">6</span></div>
+<section id="masks">
+  <h2>Culling Masks</h2>
+  <p class="sub">Ways to say "not here". They multiply together.</p>
+  <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Filters tab</b> <span class="sep">›</span> <b>Culling Masks</b></div>
+  <div class="ui-duo">
+    <div>
+      <h3>Density Mask</h3>
+      <p>Paint where the system grows: <span class="ui">Weight</span> paints a vertex group, the brush beside it a colour attribute, and the list button uses one the surface already has. The menu fills, clears, inverts, softens and deletes it. One colour mask can serve several systems, each reading its own channel or colour ID, and a mask painted on a group is followed by every system in it.</p>
+      <p>A mask is painted on vertices, so a coarse surface (a plane has four) cannot hold one. The section says so and offers <span class="ui">Add Detail</span>, which subdivides the surface until no edge is longer than <em>Spacing</em>, keeping its shape, UVs and paint.</p>
+      <h3>Select Material</h3>
+      <p>Scatter only on faces with the listed materials, by name, however the slots are ordered. <span class="ui">Revert Selection</span> scatters everywhere except there.</p>
+      <h3>Image (UV)</h3>
+      <p>An image through a UV map, read by luminance or one channel, or by a Colour ID within a tolerance. It can drive density, scale or both.</p>
+    </div>
+    <figure class="uishot"><div class="media"><img src="media/ui/sec_masks.webp" alt="Boolean keeping the grass out of the buildings, with a 0.5 m margin that fades over 1 m." loading="lazy"></div></figure>
+  </div>
+  <figure class="wide"><div class="compare"><img src="media/views/maskpaint_off.webp" alt="The painted mask" loading="lazy"><div class="after"><img src="media/views/maskpaint_on.webp" alt="The scatter" loading="lazy"></div><div class="bar"></div><div class="knob"></div><span class="lab l">The painted mask</span><span class="lab r">The scatter</span></div></figure>
+  <figure class="wide"><div class="compare"><img src="media/views/maskmat_off.webp" alt="No material mask" loading="lazy"><div class="after"><img src="media/views/maskmat_on.webp" alt="Select Material: Moss" loading="lazy"></div><div class="bar"></div><div class="knob"></div><span class="lab l">No material mask</span><span class="lab r">Select Material: Moss</span></div></figure>
+  <figure class="wide"><div class="compare"><img src="media/views/maskimage_off.webp" alt="The image" loading="lazy"><div class="after"><img src="media/views/maskimage_on.webp" alt="The scatter" loading="lazy"></div><div class="bar"></div><div class="knob"></div><span class="lab l">The image</span><span class="lab r">The scatter</span></div></figure>
+  <h3>Boolean (Volumes)</h3>
+  <p>Pick a collection of objects: rocks, buildings, a lake's water. <span class="ui">Remove Inside</span> keeps instances out of their volumes (no grass through the rocks); <span class="ui">Keep Inside</span> keeps them only there. <span class="ui">Margin</span> grows the volumes, <span class="ui">Transition</span> fades the effect out past them. With <span class="ui">Own Footprint</span> (on by default) an instance's own size counts too: a 2 m boulder stays a metre clear of a wall, not just its centre. Curve and road bands and Proximity's Repel measure the same way. <span class="ui">Density</span> is how much it removes and <span class="ui">Scale</span> how much it shrinks what it keeps, so Density 0 with Scale 0.5 keeps everything, at half size near the rocks.</p>
+  <figure class="wide"><div class="compare"><img src="media/views/boolean_off.webp" alt="Off" loading="lazy"><div class="after"><img src="media/views/boolean_on.webp" alt="Boolean, Remove Inside" loading="lazy"></div><div class="bar"></div><div class="knob"></div><span class="lab l">Off</span><span class="lab r">Boolean, Remove Inside</span></div></figure>
+  <h3>Upward Obstruction</h3>
+  <p>Removes instances that have one of a collection's objects straight above them: a roof, a bridge, a canopy. <span class="ui">Max Height</span> ignores anything higher than that (0 is any height). <span class="ui">Invert</span> keeps only what is covered: moss under the roof.</p>
+  <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11 V16 M12 7.5 V8"/></svg><p><b class="h">Collection slots</b>Every collection slot in Eco Scatter has a <span class="ui">+</span> that makes a new collection for it and a pin that puts the selected objects into it. New collections are filed under <em>Eco Scatter › Feature Collections</em>, one coloured group per feature family.</p></div>
+  <figure class="wide"><div class="compare"><img src="media/views/obstruct_off.webp" alt="Off" loading="lazy"><div class="after"><img src="media/views/obstruct_on.webp" alt="Upward Obstruction" loading="lazy"></div><div class="bar"></div><div class="knob"></div><span class="lab l">Off</span><span class="lab r">Upward Obstruction</span></div></figure>
+
+</section>
+
+<section id="topography">
+  <h2>Topography</h2>
+  <p class="sub">Facts about the ground, each of which can keep a scatter off it or shrink it there.</p>
+  <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Filters tab</b> <span class="sep">›</span> <b>Topography</b></div>
+  <div class="ui-duo flip">
+    <div>
+      <dl class="opts">
+        <dt>Slope</dt><dd>A minimum and maximum steepness. Grass stops at a cliff; scree only starts at one.</dd>
+        <dt>Altitude</dt><dd>A height band, in metres or in % of the surface's own range (0 the lowest point, 100 the highest).</dd>
+        <dt>Curvature</dt><dd>Hollows against ridges. Moss gathers in dips; wind-burnt grass clings to crests.</dd>
+        <dt>Orientation</dt><dd>Which way a face points (0° is +X, 90° is +Y), and how wide the spread.</dd>
+        <dt>Border</dt><dd>Distance from the surface's open edges. Invert keeps only the rim: moss along a curb.</dd>
+      </dl>
+      <p>Each filter has a <span class="ui">Soft</span> fade past its limits, so a treeline feathers instead of stopping on a contour, and two sliders that act over that fade: <span class="ui">Density</span> (how much it removes) and <span class="ui">Scale</span> (how much it shrinks; below 0 it grows). Slope Max 25 with a Soft of 10, Density 0.5 and Scale 0.8 gives fewer and smaller plants as the ground steepens.</p>
+      <p><span class="ui">Smoothing</span> averages the surface before Slope, Orientation and Curvature read it, so a noisy scanned or sculpted terrain gives a clean result.</p>
+    </div>
+    <figure class="uishot"><div class="media"><img src="media/ui/sec_topography.webp" alt="Conifers on anything flatter than 30°, thinning out over the next 5°." loading="lazy"></div></figure>
+  </div>
+  <figure class="wide"><div class="compare"><img src="media/views/slope_off.webp" alt="No limit" loading="lazy"><div class="after"><img src="media/views/slope_on.webp" alt="Slope Max 30°" loading="lazy"></div><div class="bar"></div><div class="knob"></div><span class="lab l">No limit</span><span class="lab r">Slope Max 30°</span></div></figure>
+
+  <figure class="wide"><div class="media"><img src="media/views/topo_filters.webp" alt="The other four Topography filters on the same hills, with small pines: a band from 30 to 60 % of the height, the hollows only (Curvature), the slopes facing −Y (Orientation), and a 4 m rim along the surface&#x27;s edge (Border, inverted)." loading="lazy"></div></figure>
+</section>
+
+<section id="pattern">
+  <h2>Pattern</h2>
+  <p class="sub">Up to three texture layers that turn an even field into patches, drifts and thickets.</p>
+  <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Filters tab</b> <span class="sep">›</span> <b>Pattern</b></div>
+  <figure class="wide"><div class="media"><span class="badge"><i></i>Clip</span><video src="media/clips/pattern-threshold.mp4" poster="media/clips/pattern-threshold.jpg" autoplay muted loop playsinline preload="metadata"></video></div></figure>
+  <div class="ui-duo">
+    <div>
+      <p>Each layer can drive density, scale and rotation. <span class="ui">Texture</span> picks the source:</p>
+      <dl class="opts">
+        <dt>Noise</dt><dd>fBM, Multi, Hybrid, Ridged, Hetero.</dd>
+        <dt>Voronoi</dt><dd>F1, F2, Smooth, Edge.</dd>
+        <dt>Wave</dt><dd>Bands or rings.</dd>
+        <dt>Image</dt><dd>Any image, with <span class="ui">Generate</span> to make one.</dd>
+        <dt>Baked Map</dt><dd>A map of the ground: slope, curvature, shade, moisture, exposure, or the distance to other scatters.</dd>
+      </dl>
+      <p><span class="ui">Influence</span> is how hard the texture pushes density: white scatters, black does not. <span class="ui">Threshold</span> and <span class="ui">Sharpness</span> turn a soft gradient into a hard edge; <span class="ui">Invert</span> swaps which side wins. <span class="ui">Scale</span> and <span class="ui">Rotate</span> place the texture; <span class="ui">Random Transform (by Seed)</span> moves it with the seed, so a new seed re-rolls the look too.</p>
+      <p><span class="ui">Project</span> lays it in <b>Space</b>, from an <b>Object</b> (move an empty to move the pattern), or along a <b>UV</b> map. <span class="ui">Read</span> takes the grey value, one channel, or only one colour ID. A <span class="ui">Color Ramp</span> remaps the grey with Blender's own ramp widget. Under <span class="ui">Advanced</span>: Stretch, Tilt, Jitter, Lacunarity, and the layer's pull on scale and rotation.</p>
+      <p>Layers combine with <b>Mul</b>, <b>Add</b>, <b>Sub</b>, <b>Max</b> or <b>Min</b>, so a broad layer sets the regions and a fine one breaks them up. <span class="ui">Preview on Surface</span> paints the pattern onto the ground, in the view you are in: in Solid view on a coloured copy of the surface (the view's Color is set to Attribute until you stop), in Material Preview and Rendered as a material. A layer that reads <b>R</b>, <b>G</b> or <b>B</b> shows in red, green or blue, a <b>Colour ID</b> in the colours it keeps; <b>Value</b> and <b>Alpha</b> stay black and white.</p>
+    </div>
+    <figure class="uishot"><div class="media"><img src="media/ui/sec_pattern.webp" alt="One noise layer thinning the grass." loading="lazy"></div></figure>
+  </div>
+  <figure class="wide"><div class="compare"><img src="media/views/pattern_off.webp" alt="Pattern off" loading="lazy"><div class="after"><img src="media/views/pattern_on.webp" alt="Pattern on" loading="lazy"></div><div class="bar"></div><div class="knob"></div><span class="lab l">Pattern off</span><span class="lab r">Pattern on</span></div></figure>
+  <div class="note tip"><svg viewBox="0 0 24 24"><path d="M9 18 H15 M10 21 H14"/><path d="M12 3 C8 3 6 6 6 9 C6 12 9 13 9 16 H15 C15 13 18 12 18 9 C18 6 16 3 12 3 Z"/></svg><p><b class="h">One texture, several systems</b>The link button on a layer's header shares its texture with the ticked systems. Each keeps what it reads from it, so with a 3-band ramp grass can read R, flowers G and stones B, and they never overlap. Click the button again to make the texture unique.</p></div>
+  <figure class="wide"><div class="media"><img src="media/views/pattern_types.webp" alt="One pattern layer, four textures, from above: Noise, Voronoi cells, Wave bands and an Image (rings) on the UV map." loading="lazy"></div></figure>
+</section>
+
+<section id="habitat">
+  <h2>Habitat</h2>
+  <p class="sub">What it is like to live there: the step from a good scatter to an ecosystem.</p>
+  <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Filters tab</b> <span class="sep">›</span> <b>Habitat</b></div>
+  <div class="ui-duo flip">
+    <div>
+      <p>Topography asks where a surface is. Habitat asks what it is like to live there. Six conditions are worked out across the surface (<b>sunlight</b>, <b>shade</b>, <b>moisture</b>, <b>drainage</b>, <b>exposure</b> and <b>temperature</b>) from the sun's position, the shape of the ground, the surface's own shadow (<span class="ui">Emitter Casts Shade</span>) and anything listed as an occluder. Each system states a preference for each, and a weight for how much that preference counts.</p>
+      <p>Ferns want shade and moisture. Grass wants sun. Moss wants shade, damp and cool. Set those and the species sort themselves across the terrain into the places that suit them, without a mask anywhere.</p>
+      <p>Light comes as <b>Day</b> by default: a whole day's sun at your <span class="ui">Latitude</span>, morning, noon and afternoon, the light the plants grew to. The Sun Object only says which way noon lies, so a low sunset lamp for the shot moves nothing. <b>Lamp</b> reads the Sun Object's angle as it is now. With <span class="ui">Trees Cast Shade</span>, the taller systems on the same surface shade the ground under their crowns, so ferns gather under the trees. Temperature falls with real height in metres (<span class="ui">Climate</span> and <span class="ui">Span</span>), so a small mound is not a mountain top.</p>
+      <p><span class="ui">Defaults From Growth Form</span> fills all six in. <span class="ui">Influence</span> is how much notice to take, <span class="ui">Contrast</span> how sharply the boundaries fall.</p>
+      <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11 V16 M12 7.5 V8"/></svg><p><b class="h">Baked maps</b>On a huge terrain, bake the six conditions once with the button beside <span class="ui">Use Baked Maps</span>, and switch Use Baked Maps on. Bake again after changing the terrain or moving the sun. The bake writes the same shade, moisture and exposure Habitat works out live.</p></div>
+    </div>
+    <figure class="uishot"><div class="media"><img src="media/ui/sec_habitat.webp" alt="Ferns: shade and moisture at 0.7, from the growth form&#x27;s defaults, in the shade of a cabin." loading="lazy"></div></figure>
+  </div>
+</section>
+
+<nav class="pager" aria-label="Pages"></nav>
+</main>
+<aside class="toc" aria-label="On this page"></aside>
+</div>
+<footer>
+  <div class="in">
+    <span>Eco Scatter 5 documentation · screens from Blender 5.3 on Windows</span>
+    <span>Blender is a trademark of the Blender Foundation.</span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

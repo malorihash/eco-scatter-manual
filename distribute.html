@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distribute · Eco Scatter Docs</title>
+<meta name="description" content="Where the points come from: the distribution method, density and spacing, clumps, curves and roads.">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" aria-label="Menu">Menu</button>
+  <a class="brand" href="index.html" aria-label="Eco Scatter docs home">
+    <svg viewBox="0 0 30 22" fill="none" stroke="#e9c46a" stroke-width="1.5" stroke-linejoin="round"><path d="M8 2 L2.5 18 H13.5 Z"/><path d="M19 5 L14.5 18 H23.5 Z"/><path d="M0 20.5 H30" stroke="#e7ede8"/></svg>
+    Eco Scatter <small>Docs</small>
+  </a>
+  <div class="spacer"></div>
+  <span class="ver">Eco Scatter <b>5</b> · Blender 5.2+</span>
+</header>
+<div class="layout">
+<aside class="sitenav" aria-label="Documentation"></aside>
+<main class="doc">
+<div class="pagehead"><span class="eyebrow">Build a scatter · Distribute tab</span><h1>Distribute</h1><p class="lead">Where the points come from: the distribution method, density and spacing, clumps, curves and roads.</p><span class="num-bg">4</span></div>
+<section id="distribution">
+  <h2>Distribution</h2>
+  <p class="sub">Where the points come from, before anything decides what to put on them.</p>
+  <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Distribute tab</b> <span class="sep">›</span> <b>Distribution</b></div>
+  <div class="ui-duo">
+    <div>
+      <p>The header shows the active system's count, the area it covers and how long its engine took to update.</p>
+      <h3>Method</h3>
+      <dl class="opts">
+        <dt>Surface</dt><dd>Points spread across the surface. The right answer almost every time.</dd>
+        <dt>Per Face</dt><dd>One at each face centre, facing the way the face faces. <em>Size By Face</em> makes instances on big faces bigger.</dd>
+        <dt>Per Edge</dt><dd>One per edge: All, Boundary (the rim of an open mesh) or Loose. <em>Size By Length</em>.</dd>
+        <dt>Volume</dt><dd>Through the inside of the shape. Fill: Random, or an even Grid in Local or World space.</dd>
+        <dt>Empties</dt><dd>One per empty in a collection. They can keep the empty's rotation and scale, and <em>Project On Surface</em> drops each onto the ground below it.</dd>
+        <dt>Stable Deform</dt><dd>Points read through the surface's UV map, so the surface can bend under them and nothing moves. Needs a UV map.</dd>
+        <dt>Curve Area</dt><dd>Fills the inside of a curve; a curve inside another cuts a hole. A <em>Border</em> box thins or shrinks the scatter near the outline.</dd>
+        <dt>Curve Path</dt><dd>Follows a curve: evenly spaced <em>On Spline</em> (with Rows, Offset, Slide, Spread) or a fading <em>Pathway</em> band.</dd>
+      </dl>
+      <p>For Curve Area and Curve Path, the pen button beside the curve adds one and starts Blender's Draw tool on your surfaces: draw, then press <kbd>Tab</kbd>. Instances are placed on the curve and dropped onto the surfaces below.</p>
+    </div>
+    <figure class="uishot"><div class="media"><img src="media/ui/sec_distribution.webp" alt="Grass at 1.2 per m², in clumps of four that fan out by 15°." loading="lazy"></div></figure>
+  </div>
+
+  <figure class="wide"><div class="media"><img src="media/views/dist_methods.webp" alt="The other methods, in plain proxy shapes: a mushroom on each face of a ball, a stone on each boundary edge of a pond, rocks on a grid inside a box, a pine at each of seven empties, grass filling a curve with a hole cut by a second curve, and three rows of shrubs along a curve." loading="lazy"></div></figure>
+  <figure class="wide"><div class="media"><span class="badge"><i></i>Clip</span><video src="media/clips/stable-deform.mp4" poster="media/clips/stable-deform.jpg" autoplay muted loop playsinline preload="metadata"></video></div></figure>
+  <h3>Surfaces</h3>
+  <p>The box at the top lets a system scatter on another object, or across a whole collection of them, instead of the emitter. <span class="ui">Hide With Surface</span> hides the scatter along with its surface.</p>
+
+  <h3>Density, count and spacing</h3>
+  <dl class="opts">
+    <dt>Density /m²</dt><dd>Instances per square metre.</dd>
+    <dt>Count</dt><dd>Asks for a number of instances instead, however big the surface.</dd>
+    <dt>Area</dt><dd><b>World</b> counts the surface as it stands in the scene (scale it up and it gets more); <b>Surface Local</b> as it was modelled.</dd>
+    <dt>Step row</dt><dd>Multiplies, divides, adds to or takes from the density. <kbd>Alt</kbd>-click does it to every ticked system, each from its own value.</dd>
+    <dt>Min Distance</dt><dd>Refuses to place two points closer than that, which stops a scatter looking like noise. The wand beside it suggests one from your models' width.</dd>
+  </dl>
+
+  <figure class="wide"><div class="compare"><img src="media/views/spacing_off.webp" alt="Min Distance 0" loading="lazy"><div class="after"><img src="media/views/spacing_on.webp" alt="Min Distance 9 m" loading="lazy"></div><div class="bar"></div><div class="knob"></div><span class="lab l">Min Distance 0</span><span class="lab r">Min Distance 9 m</span></div></figure>
+  <h3>Seed and Master Seed</h3>
+  <p><span class="ui">Seed</span> re-rolls this system. <span class="ui">Master Seed</span> is added to every system's seed in the scene, so one number re-rolls the whole layout. Keyframe it, or type <code>#frame</code>, for a new layout on every frame.</p>
+
+  <h3>Clumps</h3>
+  <p><span class="ui">Clump Children</span> turns every point into a small group, which is how grass and flowers grow. The children spread over <span class="ui">Radius</span>, shrink with <span class="ui">Falloff</span> and lean by <span class="ui">Tilt</span>: out for a tuft, in for a teepee. <span class="ui">Face The Centre</span> turns them toward the clump's centre; <span class="ui">One Model</span> (on by default) gives a whole clump the same model, as one plant's offshoots are one species.</p>
+
+  <figure class="wide"><div class="compare"><img src="media/views/clumpspx_off.webp" alt="No clumps" loading="lazy"><div class="after"><img src="media/views/clumpspx_on.webp" alt="Clump Children 10" loading="lazy"></div><div class="bar"></div><div class="knob"></div><span class="lab l">No clumps</span><span class="lab r">Clump Children 10</span></div></figure>
+  <h3>Manual Mode, Physics Mode and Preview Area</h3>
+  <p><span class="ui">Manual Mode</span> replaces the procedural points with points you paint; the pencil beside it converts the current scatter into painted points that look the same. <span class="ui">Physics Mode</span> builds the scatter by dropping instances that fall and pile up. Both are covered in <a href="manual-physics.html">Manual &amp; Physics Mode</a>.</p>
+  <p><span class="ui">Preview Area</span> scatters only part of the surface while you work: select faces in Edit Mode and press <span class="ui">Set</span> (<span class="ui">+</span> adds more), or turn on <span class="ui">Auto</span> and the selection is the preview area as you make it. The points are exactly those the full scatter would make, so switching it off changes nothing already placed.</p>
+</section>
+
+<section id="curves">
+  <h2>Curves</h2>
+  <p class="sub">Walk a curve, or confine a scatter to a region.</p>
+  <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Distribute tab</b> <span class="sep">›</span> <b>Curves</b></div>
+  <div class="ui-duo flip">
+    <div>
+      <h3>Scatter Along Curve</h3>
+      <p>Walk a curve and drop an instance every so many metres of its length: a hedge, a fence, a line of bollards. <span class="ui">Spacing</span> is measured along the curve, so a bend does not bunch them up. <span class="ui">Face Along</span> turns each instance to follow the curve, <span class="ui">Jitter</span> puts the line back off perfect, and <span class="ui">Drop To Surface</span> lands them on the surface. For more control, the Curve Path method does the same job; <span class="ui">Convert To Curve Path</span> moves a system across.</p>
+      <h3>Curve slots</h3>
+      <p>The three slots underneath confine a scatter to a region, or cut one out with <span class="ui">Exclude</span>.</p>
+      <dl class="opts">
+        <dt>Auto</dt><dd>A closed curve is an area; an open one is a path, as wide as Offset.</dd>
+        <dt>Area</dt><dd>Fills any curve, closing an open one with a straight line.</dd>
+        <dt>Path</dt><dd>Always a band along the curve.</dd>
+      </dl>
+      <p><span class="ui">Offset</span> grows or shrinks the region, and <span class="ui">Falloff</span>, with its Shape, softens the edge so a clearing fades out rather than stopping dead. The slots stack, so several curves can cut one scatter.</p>
+    </div>
+    <figure class="uishot"><div class="media"><img src="media/ui/sec_curves.webp" alt="A circle cutting a clearing out of the shrubs, with a 2 m soft edge." loading="lazy"></div></figure>
+  </div>
+  <figure class="wide"><div class="media"><img src="media/views/lane.webp" alt="Scatter Along Curve twice beside a gravel lane: box balls every 0.75 m on one line and wooden fence panels end to end on the other, each turned to follow its curve and dropped onto the ground. A curve slot keeps the grass off the lane." loading="lazy"></div></figure>
+  <figure class="wide"><div class="compare"><img src="media/views/clearing_off.webp" alt="No curve" loading="lazy"><div class="after"><img src="media/views/clearing_on.webp" alt="Clearing" loading="lazy"></div><div class="bar"></div><div class="knob"></div><span class="lab l">No curve</span><span class="lab r">Clearing</span></div></figure>
+  <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11 V16 M12 7.5 V8"/></svg><p><b class="h">Order of operations</b>A curve decides where the points come from, but the rest of the settings still apply: Topography, Habitat and the masks remove instances from the line afterwards. A hedge should still stop at a cliff.</p></div>
+</section>
+
+<section id="roads">
+  <h2>Roads &amp; Paths</h2>
+  <p class="sub">One road clears every system it crosses.</p>
+  <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Roads & Paths</b></div>
+  <div class="ui-duo">
+    <div>
+      <p>The <span class="ui">Roads &amp; Paths</span> card sits under the biome cards, above the Systems list.</p>
+      <ul>
+        <li><span class="ui">Draw Road</span> makes a new curve and starts Blender's Draw tool on the surface. <kbd>Tab</kbd> out when you are done. <span class="ui">Use Selected</span> turns curves you already have into roads.</li>
+        <li>Every system on the surface clears along the road. <span class="ui">Width</span> is the cleared band; <span class="ui">Edge</span> is how far past each side the scatter fades back to full; <span class="ui">Shape</span> sets how the edge fades.</li>
+        <li>Systems you make later on the surface are cleared too (the <span class="ui">+</span> toggle on the road's row). Open the row's list to keep any system off one road.</li>
+        <li><span class="ui">Add Verge From Selected</span> makes a new system from the selected objects (stones, grass) that grows only in a band along both sides of the road, with its own Width and Soft.</li>
+        <li><span class="ui">Remove Road</span> brings the scatter back, removes the verge system, and deletes the curve if Draw Road made it. A curve of yours stays.</li>
+      </ul>
+      <p>A road is written into one of a system's three curve slots, so you can still fine-tune it there. A system with all three slots in use is marked <em>no free slot</em>.</p>
+    </div>
+    <figure class="uishot"><div class="media"><img src="media/ui/sec_roads.webp" alt="The Roads &amp;amp; Paths card before any road is drawn." loading="lazy"></div></figure>
+  </div>
+  <figure class="wide"><div class="media"><span class="badge"><i></i>Clip</span><video src="media/clips/roads.mp4" poster="media/clips/roads.jpg" autoplay muted loop playsinline preload="metadata"></video></div></figure>
+</section>
+
+<nav class="pager" aria-label="Pages"></nav>
+</main>
+<aside class="toc" aria-label="On this page"></aside>
+</div>
+<footer>
+  <div class="in">
+    <span>Eco Scatter 5 documentation · screens from Blender 5.3 on Windows</span>
+    <span>Blender is a trademark of the Blender Foundation.</span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
