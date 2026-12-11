@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Environment & Weather · Eco Scatter Docs</title>
-<meta name="description" content="Snow, wetness, seasons, dust, moss and frost on every scattered model, and real rain, snowfall and snow cover.">
+<meta name="description" content="Snow, wetness, seasons, dust, moss and frost on your scattered models, plus rain, snowfall and snow cover.">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -21,26 +21,26 @@
 <div class="layout">
 <aside class="sitenav" aria-label="Documentation"></aside>
 <main class="doc">
-<div class="pagehead"><span class="eyebrow">Nature</span><h1>Environment & Weather</h1><p class="lead">Snow, wetness, seasons, dust, moss and frost on every scattered model, and real rain, snowfall and snow cover.</p><span class="num-bg">10</span></div>
+<div class="pagehead"><span class="eyebrow">Nature</span><h1>Environment & Weather</h1><p class="lead">Snow, wetness, seasons, dust, moss and frost on your scattered models, plus rain, snowfall and snow cover.</p><span class="num-bg">10</span></div>
 <section id="environment">
   <h2>Environment</h2>
-  <p class="sub">Snow, rain, seasons, dust, moss and frost on every scattered model, live.</p>
+  <p class="sub">Add snow, wetness, seasons, dust, moss and frost to your scattered models.</p>
   <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Look tab</b> <span class="sep">›</span> <b>Environment</b></div>
   <figure class="wide"><div class="media"><span class="badge"><i></i>Clip</span><video src="media/clips/environment-snow.mp4" poster="media/clips/environment-snow.jpg" autoplay muted loop playsinline preload="metadata"></video></div></figure>
   <div class="ui-duo">
     <div>
-      <p>Press <span class="ui">Enable</span> on a surface's Environment card and every scattered model on it takes the look. Move a slider and the viewport and the render follow; there is no Apply button. The sliders never re-make your scatter, so they stay fast in big scenes.</p>
+      <p>Click <span class="ui">Enable</span> on a surface's Environment card to apply the effects to all the models scattered on it. The viewport and render update as you move the sliders, so there's no Apply button. The sliders don't rebuild the scatter, so they stay quick in big scenes.</p>
       <dl class="opts">
-        <dt>Snow</dt><dd>Settles on the flattest faces first. <em>Cover</em> lets it down the sides, <em>Breakup</em> frays its edges, <em>Snow Line</em> keeps it above a height. Colour, a texture or your own snow material are there too.</dd>
-        <dt>Wetness</dt><dd>Darkens and glosses everything.</dd>
-        <dt>Puddles</dt><dd>Clear water on the flat parts of the ground itself, never on the models: see below.</dd>
-        <dt>Season</dt><dd>Turns foliage to <b>Autumn</b>, <b>Dry Summer</b> or <b>Lush Spring</b>. Only green colours change, so bark, rocks and flowers keep theirs. Every plant gets its own shade, and some turn earlier than others (<em>Variation</em>).</dd>
-        <dt>Dust</dt><dd>Coats the tops.</dd>
-        <dt>Moss</dt><dd>Grows on the side the sun does not reach, or on a side you set (<em>Facing</em>: 0 east, 90 north, as the wind's heading).</dd>
-        <dt>Frost</dt><dd>A thin white rime on every edge.</dd>
-        <dt>Noise Size</dt><dd>Breaks up every effect.</dd>
+        <dt>Snow</dt><dd>Covers the flattest faces first. <em>Cover</em> spreads it down the sides, <em>Breakup</em> roughens its edges, and <em>Snow Line</em> keeps it above a set height. You can also set the colour, a texture, or use your own snow material.</dd>
+        <dt>Wetness</dt><dd>Makes surfaces darker and shinier.</dd>
+        <dt>Puddles</dt><dd>Water on the flat parts of the ground (not on the models). See below.</dd>
+        <dt>Season</dt><dd>Turns foliage to <b>Autumn</b>, <b>Dry Summer</b> or <b>Lush Spring</b>. Only green colours change, so bark, rocks and flowers stay the same. Each plant gets a slightly different shade, and some change earlier than others (<em>Variation</em>).</dd>
+        <dt>Dust</dt><dd>Covers the upper surfaces.</dd>
+        <dt>Moss</dt><dd>Grows on the side away from the sun, or on a side you choose with <em>Facing</em> (0 is east, 90 is north, the same as the wind heading).</dd>
+        <dt>Frost</dt><dd>A thin white frost along the edges.</dd>
+        <dt>Noise Size</dt><dd>The size of the noise that breaks up all the effects.</dd>
       </dl>
-      <p><span class="ui">Ground</span> puts the same look on the surface itself, not only on what is scattered on it. Conifers (pine, spruce, fir, cedar…) keep their colour through the seasons automatically (<em>Evergreen</em>); any system can be switched on or off in the Season settings.</p>
+      <p><span class="ui">Ground</span> applies the effects to the surface as well as to the scattered models. Conifers (pine, spruce, fir, cedar and so on) stay green through the seasons automatically (<em>Evergreen</em>). You can change this for any system in the Season settings.</p>
     </div>
     <figure class="uishot"><div class="media"><img src="media/ui/sec_environment.webp" alt="The Environment card on an enabled surface, with the presets menu and the seven effects." loading="lazy"></div></figure>
   </div>
@@ -50,32 +50,32 @@
   <p>Fresh Snow, Light Dusting, Deep Winter, Snow Line, Morning Frost, After Rain, Raining, Autumn, Dry Summer, Lush Spring, Dusty, Ancient Forest, and Clear. Any preset with puddles turns Ground on for you.</p>
 
   <h3>Puddles</h3>
-  <p>Puddles behave like a thin layer of water. From above you see the ground through it; at low angles it mirrors the sky and whatever stands around it. A damp rim darkens the ground around each puddle. <span class="ui">Murk</span> turns deep water muddy (with a <span class="ui">Water Colour</span>), <span class="ui">Rain Ripples</span> adds rings from raindrops that move with the timeline, and <span class="ui">Size</span> sets how big the puddles are. Turn <span class="ui">Ground</span> on for them to show. For the best reflections in EEVEE, turn on Ray Tracing in the render settings.</p>
+  <p>Puddles act like a thin layer of water. From above you can see the ground through them, and at low angles they reflect the sky and their surroundings. The ground around each puddle is darkened as if damp. <span class="ui">Murk</span> turns deep water muddy (with a <span class="ui">Water Colour</span>), <span class="ui">Rain Ripples</span> adds raindrop rings that animate with the timeline, and <span class="ui">Size</span> sets how big the puddles are. Turn <span class="ui">Ground</span> on for them to show. For the best reflections in EEVEE, turn on Ray Tracing in the render settings.</p>
 
-  <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11 V16 M12 7.5 V8"/></svg><p><b class="h">Shared by the whole scene</b>The sliders are kept with the scene's World and shared by every surface in the scene, like real weather. Each surface chooses whether it takes part (<span class="ui">Enable</span> / <span class="ui">Disable</span> in its card). The look shows in Material Preview and Rendered, not in Solid view; the card offers a button to switch.</p></div>
-  <div class="note tip"><svg viewBox="0 0 24 24"><path d="M9 18 H15 M10 21 H14"/><path d="M12 3 C8 3 6 6 6 9 C6 12 9 13 9 16 H15 C15 13 18 12 18 9 C18 6 16 3 12 3 Z"/></svg><p><b class="h">Unused effects cost nothing</b>An effect at 0 is left out of the shaders. When you raise it above 0 the materials compile once (in EEVEE, in the background), so the first change can take a moment to show. <span class="ui">Snow Buries Small Plants</span> thins grass, herbs and moss under deep snow; it is off unless you tick it.</p></div>
+  <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11 V16 M12 7.5 V8"/></svg><p><b class="h">Shared by the whole scene</b>The slider values are stored in the scene's World, so all surfaces in the scene share them. Each surface can be switched on or off with <span class="ui">Enable</span> / <span class="ui">Disable</span> on its card. The effects show in Material Preview and Rendered view but not in Solid view. The card has a button to switch views.</p></div>
+  <div class="note tip"><svg viewBox="0 0 24 24"><path d="M9 18 H15 M10 21 H14"/><path d="M12 3 C8 3 6 6 6 9 C6 12 9 13 9 16 H15 C15 13 18 12 18 9 C18 6 16 3 12 3 Z"/></svg><p><b class="h">Unused effects don't slow things down</b>Effects set to 0 are left out of the shaders. When you raise one above 0, the materials are compiled once (in the background in EEVEE), so it may take a moment to show. <span class="ui">Snow Buries Small Plants</span> thins out grass, herbs and moss under deep snow. It's off by default.</p></div>
 </section>
 
 <section id="weather">
   <h2>Weather</h2>
-  <p class="sub">Rain, snowfall and snow cover, as many of each as you like.</p>
+  <p class="sub">Rain, snowfall and snow cover. You can add as many as you need.</p>
   <div class="where"><i></i><b>Sidebar</b> <span class="sep">›</span> <b>Eco Scatter</b> <span class="sep">›</span> <b>Weather</b></div>
   <figure class="wide"><div class="media"><img src="media/views/rain.webp" alt="Rain over a shrubby meadow, slanted by a 7 m/s scene wind." loading="lazy"></div></figure>
   <div class="ui-duo flip">
     <div>
-      <p>Each weather system is an ordinary object: move it, scale it, animate it, duplicate it.</p>
+      <p>Each weather system is a normal object that you can move, scale, animate or duplicate.</p>
       <dl class="opts">
-        <dt>Rain</dt><dd>Real drop sizes for the rainfall rate, each falling at its measured speed and carried by the wind, with a crown of droplets where it lands. Heavier rain brings more drops. Drawn as streaks, drops, points or your own object; colliders stop it under a roof.</dd>
-        <dt>Snowfall</dt><dd>Flakes that drift on the wind and settle. Each of six crystal types falls at its own measured speed.</dd>
-        <dt>Snow Cover</dt><dd>Snow built over objects: thinner on slopes and under shelter, banked in the lee of obstacles, rounded over edges. Keyframe Coverage to let it build up; Tracks press wheels and feet into it.</dd>
-        <dt>Snow Material</dt><dd>A sparkling snow shader, with <em>Sun from HDRI</em> to aim the glitter at the light you are using.</dd>
+        <dt>Rain</dt><dd>Drop sizes match the rainfall rate, and each drop falls at a realistic speed and is carried by the wind. Drops splash where they land. Heavier rain has more drops. Rain can be drawn as streaks, drops, points or your own object, and colliders stop it, for example under a roof.</dd>
+        <dt>Snowfall</dt><dd>Flakes that drift on the wind and settle. There are six crystal types, and each falls at a realistic speed.</dd>
+        <dt>Snow Cover</dt><dd>A layer of snow over objects. It's thinner on slopes and under shelter, builds up behind obstacles, and is rounded over edges. Keyframe Coverage to make it build up over time. Tracks lets wheels and feet leave marks in it.</dd>
+        <dt>Snow Material</dt><dd>A sparkly snow shader. <em>Sun from HDRI</em> lines up the sparkle with the lighting you're using.</dd>
       </dl>
-      <p><span class="ui">Scene Wind</span> sets one heading, speed, gust strength and gust size that every weather system follows, and scatter systems too with <a href="wind.html#more">Follow Scene Wind</a>, so rain slants, snow drifts and grass bends the same way.</p>
-      <p><span class="ui">Weather Presets</span> holds 15 kinds of weather, from Drizzle to Cloudburst and Flurries to Blizzard, built on published measurements. Apply one to the selected rain or snowfall, or add a new one placed upwind for its wind.</p>
+      <p><span class="ui">Scene Wind</span> sets a direction, speed, gust strength and gust size for all weather systems. Scatter systems can use it too with <a href="wind.html#more">Follow Scene Wind</a>, so the rain, snow and grass all move the same way.</p>
+      <p><span class="ui">Weather Presets</span> has 15 kinds of weather, from Drizzle to Cloudburst and from Flurries to Blizzard, based on published measurements. Apply one to the selected rain or snowfall, or add a new one. New ones are placed upwind so the wind carries them into view.</p>
     </div>
     <figure class="uishot"><div class="media"><img src="media/ui/panel_weather.webp" alt="The Weather panel: the scene wind, the Drizzle preset and its measured values." loading="lazy"></div></figure>
   </div>
-  <div class="note warn"><svg viewBox="0 0 24 24"><path d="M12 3 L22 20 H2 Z"/><path d="M12 10 V14 M12 17 V17.5"/></svg><p><b class="h">Bake before a farm or single-frame render</b>Rain and snowfall build up frame by frame. A render farm, or F12 on a frame you have not played up to, would show them only a moment old, and the panel warns <em>Not baked</em>. Add your colliders, then <span class="ui">Bake</span> (it runs in the background, <kbd>Esc</kbd> cancels), or turn on <span class="ui">Start Full</span>. The panel says when a setting has changed since the bake.</p></div>
+  <div class="note warn"><svg viewBox="0 0 24 24"><path d="M12 3 L22 20 H2 Z"/><path d="M12 10 V14 M12 17 V17.5"/></svg><p><b class="h">Bake before a farm or single-frame render</b>Rain and snowfall are simulated frame by frame. On a render farm, or if you press F12 on a frame you haven't played up to, they'd look like they had only just started. The panel shows a <em>Not baked</em> warning in that case. Add your colliders, then <span class="ui">Bake</span> (it runs in the background, <kbd>Esc</kbd> cancels), or turn on <span class="ui">Start Full</span>. The panel tells you if a setting has changed since the last bake.</p></div>
 </section>
 
 <nav class="pager" aria-label="Pages"></nav>

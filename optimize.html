@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Optimize & Freeze · Eco Scatter Docs</title>
-<meta name="description" content="Keep a heavy scene workable: viewport shares, culls, controllers, the performance budget and Freeze.">
+<meta name="description" content="Keep heavy scenes responsive with Viewport %, culling, controllers, the Performance Budget and Freeze.">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -21,22 +21,22 @@
 <div class="layout">
 <aside class="sitenav" aria-label="Documentation"></aside>
 <main class="doc">
-<div class="pagehead"><span class="eyebrow">The scene</span><h1>Optimize & Freeze</h1><p class="lead">Keep a heavy scene workable: viewport shares, culls, controllers, the performance budget and Freeze.</p><span class="num-bg">13</span></div>
+<div class="pagehead"><span class="eyebrow">The scene</span><h1>Optimize & Freeze</h1><p class="lead">Keep heavy scenes responsive with Viewport %, culling, controllers, the Performance Budget and Freeze.</p><span class="num-bg">13</span></div>
 <section id="optimize">
   <h2>Optimize</h2>
-  <p class="sub">Keep a big scene workable.</p>
+  <p class="sub">Settings that keep big scenes responsive.</p>
   <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Optimize</b></div>
   <div class="ui-duo">
     <div>
-      <p>The Optimize settings are usually the same for every system in a shot: <span class="ui">Copy To</span> at the bottom pushes them to the ticked systems, the group, or all of them.</p>
+      <p>You'll usually want the same Optimize settings for all the systems in a shot. <span class="ui">Copy To</span> at the bottom copies them to the ticked systems, the group, or all systems.</p>
       <dl class="opts">
         <dt>Hide In Edit Mode</dt><dd>Pauses the scatter while you edit the surface.</dd>
-        <dt>Hide While Dragging</dt><dd>Hides a system while you drag one of its sliders and cooks it once when you let go.</dd>
-        <dt>Follow Active Camera</dt><dd>Keeps every system's controller on whichever camera is current.</dd>
-        <dt>Viewport %</dt><dd>Shows a share of the instances (<b>Global</b> for every system, <b>Local</b> for one). The thinning happens where the points are born, so 10 % costs about a tenth.</dd>
-        <dt>Cull Distance · Cull Grid</dt><dd>Drop instances past a radius from the controller; skip whole blocks of surface that can never keep a point.</dd>
-        <dt>Max Load</dt><dd>Caps one system's count: a stable share is kept, so a slipped Density slider thins the view instead of freezing Blender.</dd>
-        <dt>Camera Culls In</dt><dd>By default the culls trim the viewport only: the F12 render keeps every instance, so what is off-camera still casts its shadows and shows in reflections. Tick F12 to cull the render too, for a shot where nothing off-camera can show.</dd>
+        <dt>Hide While Dragging</dt><dd>Hides a system while you drag one of its sliders, and updates it once when you release.</dd>
+        <dt>Follow Active Camera</dt><dd>Keeps the controllers of all systems on the active camera.</dd>
+        <dt>Viewport %</dt><dd>Shows only a percentage of the instances (<b>Global</b> for all systems, <b>Local</b> for one). The points are skipped before they're made, so 10 % takes about a tenth of the time.</dd>
+        <dt>Cull Distance · Cull Grid</dt><dd>Cull Distance removes instances beyond a set distance from the controller. Cull Grid skips whole areas of the surface where no points would be kept.</dd>
+        <dt>Max Load</dt><dd>Limits a system's instance count. If you set the density too high by accident, the viewport shows fewer instances instead of freezing Blender.</dd>
+        <dt>Camera Culls In</dt><dd>By default the culls only affect the viewport. The F12 render keeps all instances, so things off camera still cast shadows and show in reflections. Tick F12 to cull the render too, if nothing off camera can be seen in the shot.</dd>
         <dt>Viewport Display</dt><dd>Full, Bounds (optionally wire only) or Points.</dd>
       </dl>
     </div>
@@ -50,12 +50,12 @@
   <div class="ui-duo flip">
     <div>
       <h3>Controllers</h3>
-      <p>A camera or an empty that distances are measured from: to its origin, its surface or curve (a fade along a road), or the centre of a collection. A second controller combines with the first (by default the nearer wins). Cull Distance, Density Fade, Distance LOD and Shrink With Distance use them; without one they measure from the world origin. Controller 1 is also the camera FOV Cull and Occlusion Cull look through.</p>
+      <p>A controller is a camera or empty that distances are measured from. Distances can be measured to its origin, its surface or curve (for example a fade along a road), or the centre of a collection. A second controller can be combined with the first, and by default the nearer one is used. Cull Distance, Density Fade, Distance LOD and Shrink With Distance use controllers. Without one, they measure from the world origin. FOV Cull and Occlusion Cull use Controller 1 as their camera.</p>
       <h3>Culling</h3>
       <dl class="opts">
-        <dt>Density Fade</dt><dd>Thins instances out between Start and End, down to Min. <em>Shrink Out</em> shrinks each to nothing before it goes, so nothing pops; <em>Keep Coverage</em> grows the survivors so ground cover does not go bald.</dd>
-        <dt>FOV Cull</dt><dd>Keeps what the camera can see. <em>From Camera</em> reads the lens; <em>Keep Radius</em> holds a bubble round the camera so nothing pops in as you turn. Hidden points are never made, so it saves the work as well as the drawing.</dd>
-        <dt>Occlusion Cull</dt><dd>Drops what is hidden behind a wall, a building or a hill. An instance goes only if its base and a point Height above it are both hidden.</dd>
+        <dt>Density Fade</dt><dd>Thins instances out between Start and End, down to Min. <em>Shrink Out</em> shrinks instances to nothing before they're removed, so they don't pop. <em>Keep Coverage</em> makes the remaining instances bigger so ground cover doesn't look patchy.</dd>
+        <dt>FOV Cull</dt><dd>Keeps only what the camera can see. <em>From Camera</em> uses the camera's lens. <em>Keep Radius</em> keeps everything within a distance of the camera, so nothing pops in when the camera turns. Points outside the view are never created, which saves calculation time as well as drawing time.</dd>
+        <dt>Occlusion Cull</dt><dd>Removes instances hidden behind a wall, a building or a hill. An instance is only removed if both its base and a point Height above it are hidden.</dd>
       </dl>
     </div>
     <figure class="uishot"><div class="media"><img src="media/ui/panel_optimize_cards.webp" alt="The camera as Controller 1, a density fade from 40 to 90 m, and FOV Cull on." loading="lazy"></div></figure>
@@ -68,19 +68,19 @@
 
 <section id="budget">
   <h2>Performance Budget</h2>
-  <p class="sub">What the scatter costs, heaviest first, and one-click fixes.</p>
+  <p class="sub">See which systems are heaviest, with quick fixes for each.</p>
   <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Performance Budget</b></div>
   <div class="ui-duo">
     <div>
-      <p><span class="ui">Scan Scene</span> measures every system: count, triangles per model and its share of the total. The system taking most of your triangles is the one worth changing.</p>
-      <p>Each row has four one-click fixes, each a toggle (click again to undo it), shown pressed while in force:</p>
+      <p><span class="ui">Scan Scene</span> lists all systems with their instance count, triangles per model and share of the total. Start with the system that uses the most triangles.</p>
+      <p>Each row has four fixes. They're toggles, so click again to undo one. Active fixes are shown pressed.</p>
       <dl class="opts">
-        <dt>LOD</dt><dd>Switch Distance LOD on (it picks a stand-in shape if there is none).</dd>
-        <dt>Proxy</dt><dd>Swap to a stand-in in the viewport.</dd>
-        <dt>25%</dt><dd>Drop that system's viewport share.</dd>
-        <dt>Hide</dt><dd>Take it out of the viewport; it stays listed so it can come back.</dd>
+        <dt>LOD</dt><dd>Turns on Distance LOD (and picks a stand-in shape if there isn't one).</dd>
+        <dt>Proxy</dt><dd>Shows a stand-in in the viewport.</dd>
+        <dt>25%</dt><dd>Sets that system's Viewport % to 25.</dd>
+        <dt>Hide</dt><dd>Hides it in the viewport. It stays in the list so you can show it again.</dd>
       </dl>
-      <p>It scans on demand, because counting triangles on every redraw would itself be a cost.</p>
+      <p>The scan only runs when you click the button, because counting triangles on every redraw would slow things down.</p>
     </div>
     <figure class="uishot"><div class="media"><img src="media/ui/panel_budget.webp" alt="48,000 instances and 4.8 M triangles. The grass is taking 93 % of them." loading="lazy"></div></figure>
   </div>
@@ -88,19 +88,19 @@
 
 <section id="freeze">
   <h2>Freeze</h2>
-  <p class="sub">A snapshot in the viewport, live in the render.</p>
-  <p>A heavy scene cooks every scatter system again on every undo, when the file opens, when the ground moves, and on every frame for systems with wind. <span class="ui">Freeze</span> keeps a snapshot of a system in the viewport and stops cooking it there.</p>
+  <p class="sub">Use a saved snapshot in the viewport. Renders still use the live scatter.</p>
+  <p>Scatter systems are recalculated after each undo, when the file opens, when the ground moves, and on each frame for systems with wind. In a heavy scene this adds up. <span class="ui">Freeze</span> saves a snapshot of a system and shows that in the viewport instead of recalculating it.</p>
   <ul>
-    <li><span class="ui-path">System menu<span class="sep">›</span>Freeze</span>, or <span class="ui">Freeze All Systems</span> in the list's menu. A frozen system shows a snowflake on its row; click it to unfreeze.</li>
+    <li><span class="ui-path">System menu<span class="sep">›</span>Freeze</span>, or <span class="ui">Freeze All Systems</span> in the list's menu. A frozen system has a snowflake on its row. Click it to unfreeze.</li>
     <li>Its settings are greyed out under a banner with <span class="ui">Unfreeze</span> and <span class="ui">Refreeze</span> (bake the snapshot again, for example after changing a model).</li>
-    <li><b>Wind: Moving / Still.</b> A system frozen with Wind on keeps its wind moving: the placement is cooked once and only the wind on each frame, about half the cost, with the Wind sliders still live. <em>Still</em> stops it, and the frame then costs nothing.</li>
+    <li><b>Wind: Moving / Still.</b> If a frozen system has wind, the wind keeps moving. The placement is calculated once, and only the wind is updated each frame. This takes about half the time, and the Wind sliders still work. <em>Still</em> stops the wind, and then the system takes no time at all per frame.</li>
   </ul>
   <table class="kv">
-    <tr><th>Measured</th><th>Live</th><th>Frozen</th></tr>
-    <tr><td>32,000 instances</td><td>6.7 ms per cook</td><td>0.5 ms</td></tr>
+    <tr><th>Test</th><th>Live</th><th>Frozen</th></tr>
+    <tr><td>32,000 instances</td><td>6.7 ms per update</td><td>0.5 ms</td></tr>
     <tr><td>207,000 with wind</td><td>39 ms per frame</td><td>18 ms with the wind moving, 0 with it still</td></tr>
   </table>
-  <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11 V16 M12 7.5 V8"/></svg><p><b class="h">Good to know</b>Renders are always live: F12 and render farms cook the system from its settings. A snapshot is saved in the .blend, about 6 MB per 100,000 instances. Systems that use a frozen one as a Proximity or Influence target still see it.</p></div>
+  <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11 V16 M12 7.5 V8"/></svg><p><b class="h">Notes</b>Renders always use the live system. F12 and render farms calculate it from its settings. Snapshots are saved in the .blend and take about 6 MB per 100,000 instances. Systems that use a frozen system as a Proximity or Influence target still work normally.</p></div>
 </section>
 
 <nav class="pager" aria-label="Pages"></nav>

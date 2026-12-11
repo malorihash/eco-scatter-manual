@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Export & Extras · Eco Scatter Docs</title>
-<meta name="description" content="Get scatters out of Blender, and the extra tools: animation data, quick displacement and the map generator.">
+<meta name="description" content="Export scatters as objects or data, plus the extra tools: animation data, quick displacement and the map generator.">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -21,21 +21,21 @@
 <div class="layout">
 <aside class="sitenav" aria-label="Documentation"></aside>
 <main class="doc">
-<div class="pagehead"><span class="eyebrow">The scene</span><h1>Export & Extras</h1><p class="lead">Get scatters out of Blender, and the extra tools: animation data, quick displacement and the map generator.</p><span class="num-bg">14</span></div>
+<div class="pagehead"><span class="eyebrow">The scene</span><h1>Export & Extras</h1><p class="lead">Export scatters as objects or data, plus the extra tools: animation data, quick displacement and the map generator.</p><span class="num-bg">14</span></div>
 <section id="export">
   <h2>Export</h2>
-  <p class="sub">A scatter is a modifier result: Export is the way out of this .blend.</p>
+  <p class="sub">Turn a scatter into objects or data you can use outside Eco Scatter.</p>
   <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Export</b></div>
   <div class="ui-duo">
     <div>
       <dl class="opts">
-        <dt>Real Objects</dt><dd>One object per instance, sharing the source mesh data. What a game engine or a USD export wants.</dd>
-        <dt>Merged Mesh</dt><dd>A single mesh object holding the lot.</dd>
-        <dt>Point CSV · Point JSON</dt><dd>Position, rotation in degrees and scale per instance, as text. Nothing is added to the scene.</dd>
-        <dt>Copy Cryptomatte Names</dt><dd>Copies the names the Cryptomatte passes give the instances; paste them into a Cryptomatte node for a mask of just that scatter.</dd>
+        <dt>Real Objects</dt><dd>One object per instance, sharing the original mesh data. Use this for game engines or USD export.</dd>
+        <dt>Merged Mesh</dt><dd>Everything combined into one mesh object.</dd>
+        <dt>Point CSV · Point JSON</dt><dd>A text file with the position, rotation (in degrees) and scale of each instance. Nothing is added to the scene.</dd>
+        <dt>Copy Cryptomatte Names</dt><dd>Copies the names the instances have in the Cryptomatte passes. Paste them into a Cryptomatte node to get a mask of that scatter.</dd>
       </dl>
       <p>Each export opens a dialog for the scope and the instance limit.</p>
-      <div class="note warn"><svg viewBox="0 0 24 24"><path d="M12 3 L22 20 H2 Z"/><path d="M12 10 V14 M12 17 V17.5"/></svg><p>Exports read the viewport result, so Viewport % and the culls apply. Turn them off first if you want everything.</p></div>
+      <div class="note warn"><svg viewBox="0 0 24 24"><path d="M12 3 L22 20 H2 Z"/><path d="M12 10 V14 M12 17 V17.5"/></svg><p>Exports use what's shown in the viewport, so Viewport % and the culls affect them. Turn those off first if you want all the instances.</p></div>
     </div>
     <figure class="uishot"><div class="media"><img src="media/ui/panel_export.webp" alt="The Export panel." loading="lazy"></div></figure>
   </div>
@@ -47,8 +47,8 @@
   <div class="ui-duo flip">
     <div>
       <dl class="opts">
-        <dt>Animation Data</dt><dd>Lists every keyed or driven scatter setting in the file, system by system; each row selects its system or removes the animation.</dd>
-        <dt>Quick Displacement</dt><dd>Bumps the selected objects in one click (a Subdivision and a Displace with a Clouds, Voronoi or Image texture), edits them live, and applies or removes them. The scatter follows the new surface.</dd>
+        <dt>Animation Data</dt><dd>Lists all keyframed or driven scatter settings in the file, by system. From each row you can select the system or remove the animation.</dd>
+        <dt>Quick Displacement</dt><dd>Adds a Subdivision and a Displace modifier (with a Clouds, Voronoi or Image texture) to the selected objects. You can adjust them, then apply or remove them. The scatter follows the displaced surface.</dd>
       </dl>
     </div>
     <figure class="uishot"><div class="media"><img src="media/ui/panel_extras.webp" alt="Extras: Animation Data and Quick Displacement." loading="lazy"></div></figure>
@@ -58,18 +58,18 @@
 
 <section id="mapgen">
   <h2>Generate Map</h2>
-  <p class="sub">A map made for the slot, with a live preview.</p>
-  <p>A <span class="ui">Generate</span> button sits beside every Image slot: each pattern layer, the flowmaps, every feature mask and the Culling mask. It opens a window with a live preview of a map made for that slot.</p>
+  <p class="sub">Make an image for a slot, with a live preview.</p>
+  <p>Image slots have a <span class="ui">Generate</span> button next to them. This includes the pattern layers, the flowmaps, the feature masks and the Culling mask. It opens a window where you can make a map for that slot and preview it.</p>
   <dl class="opts">
     <dt>Patterns</dt><dd>27 for a greyscale slot, in Noise, Cells, Layout, Shapes and Nature: cloud noise, cracks, cobbles, fairy rings, crop rows, field plots, mazes, dunes, tiger bush and more.</dd>
     <dt>Flowmaps</dt><dd>16 for a flowmap slot: wind and gusts, curl noise, whirlpools, vortex fields, flow round rocks, hair whorls, downhill and more.</dd>
     <dt>Simulations</dt><dd>Baked in the window: Reaction-Diffusion, Lichen Growth, Cellular Islands, Colonies, Forest Competition and Distance Field for a greyscale slot, Fluid Swirl for a flowmap.</dd>
   </dl>
   <ul>
-    <li>Every map has its settings and a <em>Seed</em> (<em>New Seed</em> for a fresh layout), plus contrast, brightness, threshold and blur, or for flowmaps rotate, flip, strength and smoothing. The preview follows the sliders as you drag; <em>Tile 3 × 3</em> shows it repeated the way the scatter repeats it. Flowmaps show arrows, streamlines or direction colours.</li>
-    <li>Simulations bake on their own a moment after you let go of a slider, with a progress bar and Cancel; most take under a second.</li>
-    <li><span class="ui">Apply</span> saves the map (256–2048 px) as an image packed in your .blend and puts it in the slot. Click Generate on that slot again and its settings come back, ready to re-tune. Nothing is added to the file until you press Apply, and Apply is one <kbd>Ctrl</kbd> <kbd>Z</kbd>.</li>
-    <li>All but the maps that are placed once (rings, spiral, gradient, whirlpool, radial burst) tile with no seam; the window says which.</li>
+    <li>Each map has its own settings and a <em>Seed</em> (<em>New Seed</em> gives a new layout). There are also contrast, brightness, threshold and blur, or for flowmaps rotate, flip, strength and smoothing. The preview updates as you drag. <em>Tile 3 × 3</em> shows the map repeated, the way the scatter repeats it. Flowmaps can be previewed as arrows, streamlines or direction colours.</li>
+    <li>Simulations bake automatically shortly after you release a slider, with a progress bar and a Cancel button. Most take less than a second.</li>
+    <li><span class="ui">Apply</span> saves the map (256–2048 px) as an image packed in your .blend and puts it in the slot. If you click Generate on that slot again, the window opens with the same settings so you can adjust them. Nothing is added to the file until you click Apply, and you can undo Apply with one <kbd>Ctrl</kbd> <kbd>Z</kbd>.</li>
+    <li>All maps tile without a seam, except the ones that are placed once (rings, spiral, gradient, whirlpool, radial burst). The window tells you which ones these are.</li>
   </ul>
 </section>
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ecosystem · Eco Scatter Docs</title>
-<meta name="description" content="What instances react to: objects they keep away from, the edges of their patch, and the other systems around them.">
+<meta name="description" content="Settings that make instances react to objects, to the edges of their patch, and to other systems.">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -21,21 +21,21 @@
 <div class="layout">
 <aside class="sitenav" aria-label="Documentation"></aside>
 <main class="doc">
-<div class="pagehead"><span class="eyebrow">Build a scatter · Ecosystem tab</span><h1>Ecosystem</h1><p class="lead">What instances react to: objects they keep away from, the edges of their patch, and the other systems around them.</p><span class="num-bg">7</span></div>
+<div class="pagehead"><span class="eyebrow">Build a scatter · Ecosystem tab</span><h1>Ecosystem</h1><p class="lead">Settings that make instances react to objects, to the edges of their patch, and to other systems.</p><span class="num-bg">7</span></div>
 <section id="proximity">
   <h2>Proximity</h2>
-  <p class="sub">Keep a scatter away from one thing, or draw it toward it.</p>
+  <p class="sub">Keep a scatter away from something, or pull it closer.</p>
   <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Ecosystem tab</b> <span class="sep">›</span> <b>Proximity</b></div>
   <figure class="wide"><div class="media"><span class="badge"><i></i>Clip</span><video src="media/clips/proximity-distance.mp4" poster="media/clips/proximity-distance.jpg" autoplay muted loop playsinline preload="metadata"></video></div></figure>
   <div class="ui-duo">
     <div>
-      <p>The target is an object, a collection, or another scatter system. Grass stops at a wall; undergrowth clears along a path.</p>
+      <p>The target can be an object, a collection or another scatter system. Use it to keep grass back from a wall, or to clear undergrowth along a path.</p>
       <dl class="opts">
         <dt>Mode</dt><dd><b>Repel</b> or <b>Attract</b>.</dd>
-        <dt>Contact</dt><dd>What the distance is measured to: the <b>Surface</b>, the object's <b>Hull</b> (cheaper on heavy meshes, fills hollows) or its <b>Origins</b>.</dd>
-        <dt>Distance</dt><dd>The reach, with <span class="ui">Shape</span> the curve across it (see <a href="getting-started.html#falloff">falloff shapes</a>).</dd>
+        <dt>Contact</dt><dd>What the distance is measured to. <b>Surface</b> uses the object's surface, <b>Hull</b> its outer shape (faster on heavy meshes, and fills in hollows), and <b>Origins</b> its origin points.</dd>
+        <dt>Distance</dt><dd>How far the effect reaches. <span class="ui">Shape</span> sets how it fades over that distance (see <a href="getting-started.html#falloff">falloff shapes</a>).</dd>
         <dt>Density · Scale</dt><dd>How many it removes, and how much it shrinks the rest.</dd>
-        <dt>Tilt Away</dt><dd>Leans survivors off the obstacle.</dd>
+        <dt>Tilt Away</dt><dd>Leans the remaining instances away from the target.</dd>
         <dt>Use Volume</dt><dd>Treats a closed mesh as solid.</dd>
       </dl>
       <p>To have something flatten the plants it passes over, use <a href="#imprint">Imprint</a>.</p>
@@ -49,33 +49,33 @@
 
 <section id="imprint">
   <h2>Imprint</h2>
-  <p class="sub">Tracks through the grass: pressed flat, then standing back up.</p>
+  <p class="sub">Flatten plants where an object passes over them, and let them stand back up.</p>
   <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Ecosystem tab</b> <span class="sep">›</span> <b>Imprint</b></div>
   <figure class="wide"><div class="media"><span class="badge"><i></i>Clip</span><video src="media/clips/imprint.mp4" poster="media/clips/imprint.jpg" autoplay muted loop playsinline preload="metadata"></video></div></figure>
-  <p>Pick what presses the plants: an <span class="ui">Object</span> (a ball, a wheel, a foot, a character) and/or every mesh in a <span class="ui">Collection</span>. Animate it through the scatter and play from the start frame: the plants it touches lie over, and stand back up once it has gone. It is a simulation, so it plays forward. <span class="ui">Bake</span> it before rendering an animation: an animation render reads the bake, not the frames you played (a still shows the frame you played to). Baked, it also scrubs freely and renders on a farm.</p>
+  <p>Pick what presses the plants: an <span class="ui">Object</span> (a ball, a wheel, a foot, a character), the meshes in a <span class="ui">Collection</span>, or both. Animate it through the scatter and play from the start frame. Plants it touches are pushed over and stand back up after it has passed. Because it's a simulation, it only plays forward. <span class="ui">Bake</span> it before you render an animation, because an animation render uses the bake rather than the frames you played. (A still render shows the frame you played to.) Once baked, you can scrub the timeline freely and render on a farm.</p>
   <dl class="opts">
-    <dt>Presets</dt><dd>How a kind of plant takes being pressed, in one click: <b>Lawn Grass</b> springs back fast, <b>Meadow Grass</b> lies in a clear track for half a minute, <b>Crop (Wheat)</b> stays down for good, <b>Flowers</b> bend and partly crush, <b>Moss / Low Cover</b> squashes flat, <b>Reeds</b> whip back up. A preset also measures the Height.</dd>
-    <dt>Height</dt><dd>How tall the plants are: the presser has to come this low over the ground to touch them. The arrow button measures it from the system's models. A ball rolling over short grass touches it; one passing above it does not.</dd>
+    <dt>Presets</dt><dd>Settings for different kinds of plant. <b>Lawn Grass</b> springs back quickly. <b>Meadow Grass</b> leaves a clear track for about half a minute. <b>Crop (Wheat)</b> stays down. <b>Flowers</b> bend and are partly crushed. <b>Moss / Low Cover</b> is squashed flat. <b>Reeds</b> spring straight back up. Choosing a preset also measures the Height.</dd>
+    <dt>Height</dt><dd>How tall the plants are. The presser has to come at least this low to touch them. The arrow button measures it from the system's models. For example, a ball rolling over short grass touches it, but one passing above it doesn't.</dd>
     <dt>Width · Shape</dt><dd>How far past the presser's surface the plants are still pushed, and how the push fades out over it (<a href="getting-started.html#falloff">falloff shapes</a>). <b>Step</b> gives a hard-edged track.</dd>
     <dt>Strength</dt><dd>How hard it presses.</dd>
     <dt>Flatten · Squash</dt><dd>How far a fully pressed plant lies over (90° is flat on the ground), and how much low plants squash down instead of tipping.</dd>
-    <dt>Drag</dt><dd>Which way they fall. 0: away from the presser, the way a foot splays grass. 1: the way it is travelling, the way a wheel or a sled combs it flat. The presser's own motion is measured, so a foot planted still only splays.</dd>
-    <dt>Jitter</dt><dd>A random spread of the way each plant lies, so a track does not look combed.</dd>
-    <dt>Recovery · Spring Back</dt><dd>Spring Back is the share of the bend that comes back at once when the presser lifts; the rest stands up over Recovery seconds (0: it stays down). Changing them shows at once on frames already played.</dd>
-    <dt>Wear</dt><dd>Damage each pass leaves for good: one pass leaves a faint trace, repeated traffic wears a lasting path.</dd>
-    <dt>Variation</dt><dd>Plants differ: some recover faster, some lie less flat.</dd>
+    <dt>Drag</dt><dd>Which way the plants fall. At 0 they fall away from the presser, like grass under a foot. At 1 they fall in the direction it's moving, like grass under a wheel or a sled. Eco Scatter measures how the presser moves, so a foot standing still only pushes the grass outward.</dd>
+    <dt>Jitter</dt><dd>Adds some randomness to the direction each plant falls, so the track doesn't look combed.</dd>
+    <dt>Recovery · Spring Back</dt><dd>Spring Back is how much of the bend comes back straight away when the presser lifts. The rest comes back over Recovery seconds (at 0 it stays down). Changes show straight away on frames you've already played.</dd>
+    <dt>Wear</dt><dd>Permanent damage from each pass. One pass leaves a faint trace, and repeated passes wear a lasting path.</dd>
+    <dt>Variation</dt><dd>Makes plants behave a little differently. Some recover faster, and some don't lie as flat.</dd>
   </dl>
-  <p>Flattened plants stop swaying in the wind. Only the plants that were pressed are kept in the simulation, so long animations and big meadows stay light.</p>
+  <p>Flattened plants stop swaying in the wind. Only plants that have been pressed are tracked in the simulation, so long animations and large meadows stay fast.</p>
 </section>
 
 <section id="outskirt">
   <h2>Outskirt</h2>
-  <p class="sub">The edge of a patch, found automatically.</p>
+  <p class="sub">Soften the edges of a patch automatically.</p>
   <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Ecosystem tab</b> <span class="sep">›</span> <b>Outskirt</b></div>
   <div class="ui-duo flip">
     <div>
-      <p>A band along the edge of a patch, over <span class="ui">Width</span>, in which instances get sparser (<span class="ui">Density</span>), smaller (<span class="ui">Scale</span>) and lean out over the edge (<span class="ui">Tilt</span>; negative leans them back in), the way the outer stems of a clump of grass fall outward.</p>
-      <p>The edge is found, not drawn: it follows masks, curves, proximity holes and topography limits without any setup. <span class="ui">Surface Border Is An Edge</span> counts the open border of the surface too, so a patch running off the end of a ground plane feathers there instead of stopping dead.</p>
+      <p>Outskirt is a band along the edge of a patch, <span class="ui">Width</span> wide. In it, instances get sparser (<span class="ui">Density</span>), smaller (<span class="ui">Scale</span>) and lean outward (<span class="ui">Tilt</span>, where negative values lean them inward).</p>
+      <p>You don't need to draw the edge. Eco Scatter finds it from the masks, curves, Proximity and Topography settings. <span class="ui">Surface Border Is An Edge</span> also treats the open border of the surface as an edge, so a patch that reaches the end of a ground plane fades out there too.</p>
     </div>
     <figure class="uishot"><div class="media"><img src="media/ui/sec_outskirt.webp" alt="A 3 m band: thinner, half size and leaning 20° outward at the rim." loading="lazy"></div></figure>
   </div>
@@ -85,25 +85,25 @@
 
 <section id="influence">
   <h2>Influence</h2>
-  <p class="sub">Relationships between systems, three slots deep.</p>
+  <p class="sub">Make systems react to each other. Each system has three slots.</p>
   <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Ecosystem tab</b> <span class="sep">›</span> <b>Influence</b></div>
   <div class="ui-duo">
     <div>
-      <p>This is what builds a real plant community.</p>
+      <p>Use Influence to make, for example, ferns grow near trees or shrubs stay out from under them.</p>
       <dl class="opts">
         <dt>Favor · Avoid</dt><dd>More, or fewer, instances near the target, fading over the whole Distance.</dd>
         <dt>Cluster</dt><dd>Gather toward the target.</dd>
         <dt>Lean Away · Face Toward</dt><dd>Lean off the target, or turn to face it.</dd>
-        <dt>Where Dense · Where Sparse</dt><dd>Keep instances only where the target stands thick, or thin: counted per square of the slot's Sample Size, against a Count.</dd>
+        <dt>Where Dense · Where Sparse</dt><dd>Keep instances only where the target is dense, or only where it's sparse. The target is counted in squares of the slot's Sample Size and compared with Count.</dd>
       </dl>
-      <p>The <span class="ui">Target</span> is a <b>System</b>, a whole <b>Growth Form</b>, an <b>Object</b> or a <b>Collection</b>. A growth form is the powerful one: <em>avoid canopy trees</em> keeps undergrowth out from under every tree system at once, whether you have one or five.</p>
+      <p>The <span class="ui">Target</span> is a <b>System</b>, a whole <b>Growth Form</b>, an <b>Object</b> or a <b>Collection</b>. Targeting a growth form is often the most useful. <em>Avoid Canopy Tree</em> keeps undergrowth away from all your canopy tree systems at once, however many there are.</p>
       <p><span class="ui">Contact</span> measures to each target instance's <b>Origin</b> or its <b>Footprint</b> (its edge, so a big tree pushes further than a sapling). <span class="ui">Limit Collision</span> keeps a Favor or Cluster from growing right on top of its target.</p>
     </div>
     <figure class="uishot"><div class="media"><img src="media/ui/sec_influence.webp" alt="Ferns keeping five metres from every canopy tree." loading="lazy"></div></figure>
   </div>
   <figure class="wide"><div class="compare"><img src="media/views/influence_off.webp" alt="No influence" loading="lazy"><div class="after"><img src="media/views/influence_on.webp" alt="Avoid canopy trees" loading="lazy"></div><div class="bar"></div><div class="knob"></div><span class="lab l">No influence</span><span class="lab r">Avoid canopy trees</span></div></figure>
   <figure class="wide"><div class="media"><img src="media/views/infl_modes.webp" alt="Four slot types, each targeting a collection of five boulders, measured to their footprint: mushrooms that Favor, Avoid or Cluster round them (from above), and cattails that Lean Away from them." loading="lazy"></div></figure>
-  <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11 V16 M12 7.5 V8"/></svg><p><b class="h">Stack order</b>A system reacts to the ones above it in the list. If a slot's target sits below, the arrow beside it (<span class="ui">Fix Stack Order</span>) moves it; <span class="ui">Sync Relations</span> re-reads them after a reorder.</p></div>
+  <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11 V16 M12 7.5 V8"/></svg><p><b class="h">Stack order</b>A system reacts to the ones above it in the list. If a slot's target is below it, the arrow next to the slot (<span class="ui">Fix Stack Order</span>) moves it up. <span class="ui">Sync Relations</span> updates the links after you reorder systems.</p></div>
 </section>
 
 <nav class="pager" aria-label="Pages"></nav>

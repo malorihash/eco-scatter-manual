@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Transform · Eco Scatter Docs</title>
-<meta name="description" content="How each instance stands, turns, sizes and moves, and how to hand-fix the few that land in the wrong place.">
+<meta name="description" content="Rotation, scale and position of the instances, and how to fix individual instances by hand.">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -21,10 +21,10 @@
 <div class="layout">
 <aside class="sitenav" aria-label="Documentation"></aside>
 <main class="doc">
-<div class="pagehead"><span class="eyebrow">Build a scatter · Transform tab</span><h1>Transform</h1><p class="lead">How each instance stands, turns, sizes and moves, and how to hand-fix the few that land in the wrong place.</p><span class="num-bg">5</span></div>
+<div class="pagehead"><span class="eyebrow">Build a scatter · Transform tab</span><h1>Transform</h1><p class="lead">Rotation, scale and position of the instances, and how to fix individual instances by hand.</p><span class="num-bg">5</span></div>
 <section id="rotation">
   <h2>Rotation</h2>
-  <p class="sub">What each instance stands on, which way it faces, and how much it turns.</p>
+  <p class="sub">How instances are tilted, which way they face, and how much they're turned.</p>
   <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Transform tab</b> <span class="sep">›</span> <b>Rotation</b></div>
   <div class="ui-duo">
     <div>
@@ -33,12 +33,12 @@
         <dt>Surface Normal</dt><dd>Perpendicular to the surface where it is (the default).</dd>
         <dt>Local Z · Global Z</dt><dd>The surface object's Z, or straight up whatever the slope.</dd>
         <dt>Object Origin</dt><dd>Away from an object, or from a controller.</dd>
-        <dt>Surface Origin</dt><dd>Away from the surface's centre: trees on a planet.</dd>
+        <dt>Surface Origin</dt><dd>Away from the surface's centre, for example trees on a planet.</dd>
         <dt>Random · Camera</dt><dd>Any direction, or toward the camera, for billboards.</dd>
       </dl>
-      <p><span class="ui">Align to Normal</span> sets how far they turn: at 1 an instance stands on the surface, at 0 it stands upright. Trees want 0, moss on a boulder 1. The arrow beside the menu turns the direction round, to hang things from a ceiling.</p>
+      <p><span class="ui">Align to Normal</span> sets how far they follow the surface. At 1 an instance stands at right angles to the surface, and at 0 it stands upright. Trees usually look right at 0, moss on a boulder at 1. The arrow beside the menu turns the direction round, to hang things from a ceiling.</p>
       <h3>Tangent (Y): which way it faces</h3>
-      <p><b>None</b> (Random Yaw alone turns them), <b>Local Y</b>, <b>Global Y</b>, <b>Downslope</b> (rocks and debris pointing downhill), <b>Object Origin</b>, <b>Edge Boundary</b> (along the nearest outside edge: bolts round a panel), <b>Camera</b> and <b>Flowmap</b>. With a method set, Random Yaw becomes <em>Yaw Spread</em>: how far they may turn away from that heading. <span class="ui">Smoothing</span> averages the surface's direction over its neighbours first, so bumps and facets stop showing.</p>
+      <p><b>None</b> (Random Yaw alone turns them), <b>Local Y</b>, <b>Global Y</b>, <b>Downslope</b> (rocks and debris pointing downhill), <b>Object Origin</b>, <b>Edge Boundary</b> (along the nearest outside edge, like bolts around a panel), <b>Camera</b> and <b>Flowmap</b>. With a method set, Random Yaw becomes <em>Yaw Spread</em>, which is how far they can turn away from that direction. <span class="ui">Smoothing</span> averages the surface's direction over its neighbours first, so small bumps and facets don't show.</p>
     </div>
     <figure class="uishot"><div class="media"><img src="media/ui/sec_rotation.webp" alt="Rotation with Football Field stripes on the grass, distorted by half a metre every ten." loading="lazy"></div></figure>
   </div>
@@ -48,13 +48,13 @@
   <figure class="wide"><div class="media"><img src="media/views/aligny_methods.webp" alt="Four Tangent methods with arrow helpers, from above, Random Yaw 0: all one way (Global Y), downhill off a mound (Downslope), toward a red ball (Object Origin), and round the edges of a plate with a hole (Edge Boundary)." loading="lazy"></div></figure>
   <figure class="wide"><div class="media"><span class="badge"><i></i>Clip</span><video src="media/clips/align-object.mp4" poster="media/clips/align-object.jpg" autoplay muted loop playsinline preload="metadata"></video></div></figure>
   <h3>Random turns</h3>
-  <p><span class="ui">Random Yaw</span> spins instances round their own axis; leave it at 1 unless the model has a front. <span class="ui">Random Tilt</span> leans them off vertical, up to the angle set, which reads as growth rather than placement. <span class="ui">Snap</span> rounds rotation to a step. <span class="ui">Base Rotation</span> corrects a model exported facing the wrong way, and <span class="ui">Random XYZ</span> adds a random turn per axis. <span class="ui">Face Controller</span> turns everything toward an object or one of the Optimize controllers.</p>
+  <p><span class="ui">Random Yaw</span> spins instances around their up axis. Leave it at 1 unless the model has a front. <span class="ui">Random Tilt</span> leans them off vertical, up to the angle you set, so they look less placed. <span class="ui">Snap</span> rounds rotation to a step. <span class="ui">Base Rotation</span> corrects a model exported facing the wrong way, and <span class="ui">Random XYZ</span> adds a random turn per axis. <span class="ui">Face Controller</span> turns everything toward an object or one of the Optimize controllers.</p>
   <figure class="wide"><div class="compare"><img src="media/views/tilt_off.webp" alt="Random Tilt 0°" loading="lazy"><div class="after"><img src="media/views/tilt_on.webp" alt="Random Tilt 30°" loading="lazy"></div><div class="bar"></div><div class="knob"></div><span class="lab l">Random Tilt 0°</span><span class="lab r">Random Tilt 30°</span></div></figure>
   <h3>Football Field</h3>
-  <p>Lays mown <b>Stripes</b> or a <b>Checker</b> across the surface by turning the instances in alternate bands, with a width, an angle and a softness. It follows hills: the pattern is laid on the ground. <span class="ui">Distort</span> bends the lines by about that many metres, <span class="ui">Distort Size</span> apart, because a real pitch is mown by hand.</p>
+  <p>Lays mown <b>Stripes</b> or a <b>Checker</b> across the surface by turning the instances in alternate bands, with a width, an angle and a softness. The pattern follows the ground, hills included. <span class="ui">Distort</span> bends the lines by about that many metres, and <span class="ui">Distort Size</span> sets how far apart the bends are, so the stripes aren't perfectly straight.</p>
   <figure class="wide"><div class="media"><img src="media/views/football.webp" alt="Football Field on a rolling lawn: Stripes 3 m wide (left) and Checker (right). Every blade is the same; each band only leans the other way." loading="lazy"></div></figure>
   <h3>Flowmap</h3>
-  <p>A flowmap stores a direction in a colour. Read one from a colour attribute (<b>Paint</b>, made with a flowmap-painting add-on) or an <b>Image</b> on a UV map, or make one with <span class="ui">Generate</span>. <span class="ui">Align Y</span> turns every instance along the flow (grass combed one way, logs along a river) and <span class="ui">Tilt</span> leans them along it. <span class="ui">Blue Is Strength</span> scales the tilt by the blue channel; <span class="ui">Flip</span> reverses every direction.</p>
+  <p>A flowmap stores a direction in a colour. Read one from a colour attribute (<b>Paint</b>, made with a flowmap-painting add-on) or an <b>Image</b> on a UV map, or make one with <span class="ui">Generate</span>. <span class="ui">Align Y</span> turns the instances to follow the flow (grass combed one way, logs along a river), and <span class="ui">Tilt</span> leans them in that direction. <span class="ui">Blue Is Strength</span> scales the tilt by the blue channel. <span class="ui">Flip</span> reverses all the directions.</p>
 
   <figure class="wide"><div class="compare"><img src="media/views/arrows_off.webp" alt="Random turns" loading="lazy"><div class="after"><img src="media/views/arrows_on.webp" alt="Flowmap" loading="lazy"></div><div class="bar"></div><div class="knob"></div><span class="lab l">Random turns</span><span class="lab r">Flowmap</span></div></figure>
 
@@ -66,11 +66,11 @@
   <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Transform tab</b> <span class="sep">›</span> <b>Scale</b></div>
   <div class="ui-duo flip">
     <div>
-      <p><span class="ui">Scale Min</span> and <span class="ui">Max</span> are the size range, with a step row to multiply or divide both. <b>Uniform</b> picks evenly between them; <b>Bell Curve</b> clusters most instances round the middle with a few outliers, which is how a real population is distributed. <span class="ui">Bias</span> skews either kind toward small or large. <span class="ui">Size Patches</span> makes neighbours alike, as a stand of one age on one soil: at 1 the size comes from a smooth field over the ground, its patches <span class="ui">Size</span> across.</p>
-      <p><span class="ui">Axis</span> scales X, Y and Z by fixed amounts; <span class="ui">Axis Jitter</span> stretches each axis by its own random amount, so heights vary while widths stay put. <span class="ui">Random Mirror</span> flips about half the instances on X, Y or Z, so one asset reads as two (Z hangs them upside down, for rocks under a ceiling).</p>
-      <p><span class="ui">Min Allowed</span> and <span class="ui">Max Allowed</span> are hard limits. Under Min, <b>Grow</b> raises anything smaller to the floor; <b>Remove</b> deletes it instead. <span class="ui">Scale Mask</span> drives size from a painted mask, so plants shrink toward a path instead of stopping at a line.</p>
+      <p><span class="ui">Scale Min</span> and <span class="ui">Max</span> are the size range, with a step row to multiply or divide both. <b>Uniform</b> picks sizes evenly between them. <b>Bell Curve</b> puts most instances near the middle, with a few very small or very large ones. <span class="ui">Bias</span> skews either kind toward small or large. <span class="ui">Size Patches</span> makes neighbours a similar size. At 1, size follows a smooth pattern over the ground, with patches <span class="ui">Size</span> across.</p>
+      <p><span class="ui">Axis</span> scales X, Y and Z by fixed amounts. <span class="ui">Axis Jitter</span> stretches each axis by a separate random amount, so heights can vary while widths stay the same. <span class="ui">Random Mirror</span> flips about half the instances on X, Y or Z, so one asset looks like two (Z turns them upside down, for rocks on a ceiling).</p>
+      <p><span class="ui">Min Allowed</span> and <span class="ui">Max Allowed</span> are hard limits. For anything below Min, <b>Grow</b> scales it up to Min and <b>Remove</b> deletes it. <span class="ui">Scale Mask</span> drives size from a painted mask, so plants shrink toward a path instead of stopping at a line.</p>
       <h3>Shrink With Distance</h3>
-      <p>Tapers instances between <span class="ui">Start</span> and <span class="ui">End</span> down to <span class="ui">Min Scale</span>, measured from an object of its own or one of the Optimize controllers, with a falloff shape and an Invert.</p>
+      <p>Tapers instances between <span class="ui">Start</span> and <span class="ui">End</span> down to <span class="ui">Min Scale</span>, measured from an object you pick or from one of the Optimize controllers, with a falloff shape and an Invert.</p>
     </div>
     <figure class="uishot"><div class="media"><img src="media/ui/sec_scale.webp" alt="Rocks on a bell curve, half of them mirrored on X." loading="lazy"></div></figure>
   </div>
@@ -85,15 +85,15 @@
   <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Transform tab</b> <span class="sep">›</span> <b>Transform</b></div>
   <div class="ui-duo">
     <div>
-      <p><span class="ui">Offset</span>, <span class="ui">Rotate Z</span> and <span class="ui">Scale</span> move, turn and resize the whole system: lift a scatter clear of a surface it sinks into, or fix a model built in the wrong units.</p>
+      <p><span class="ui">Offset</span>, <span class="ui">Rotate Z</span> and <span class="ui">Scale</span> move, turn and resize the whole system. Use them to lift a scatter that sinks into its surface, or to fix a model made at the wrong scale.</p>
       <dl class="opts">
-        <dt>Relax</dt><dd>Evens out the spacing: instances too close to a neighbour are pushed apart a little on each of the <em>Passes</em>, staying on the surface. Spacing 0 is automatic; <em>Max Travel</em> limits how far one may move. Clumps stay clumps.</dd>
+        <dt>Relax</dt><dd>Evens out the spacing. Instances that are too close to a neighbour are pushed apart a little on each of the <em>Passes</em>, and stay on the surface. Spacing 0 is automatic, and <em>Max Travel</em> limits how far an instance can move. Clumps are kept together.</dd>
         <dt>Location</dt><dd>An Offset plus a Random amount per instance, in World or along the Surface's up.</dd>
-        <dt>Push Along Normal</dt><dd>Each instance moves along the surface's normal by its own amount between Min and Max. Negative sinks: rocks sit in the ground. With <em>Scale With Instance</em> a boulder twice the size sinks twice as deep.</dd>
-        <dt>Random Offset</dt><dd>Each instance moves to a random spot within <em>Spread</em>. <em>Animate</em> lets it wander there as the animation plays: fireflies, moths.</dd>
+        <dt>Push Along Normal</dt><dd>Moves each instance along the surface normal by a random amount between Min and Max. Negative values sink them, for example to set rocks into the ground. With <em>Scale With Instance</em> a boulder twice the size sinks twice as deep.</dd>
+        <dt>Random Offset</dt><dd>Each instance moves to a random spot within <em>Spread</em>. With <em>Animate</em> on, they wander around as the animation plays, which works for fireflies or moths.</dd>
         <dt>Falling Animation</dt><dd>Instances fall into place from up to <em>Height</em> above, with Turbulence and Spin. <b>Light</b> things (leaves, seeds, petals) come down at a steady pace, each a little faster or slower, drifting on the scene's wind, the last landing at <em>End</em>. <b>Heavy</b> ones (stones, fruit) drop under gravity, faster and faster, and the wind leaves them be. <em>Rise</em> plays it backwards, like lanterns. Nothing in the air sways in the plant wind.</dd>
       </dl>
-      <div class="note tip"><svg viewBox="0 0 24 24"><path d="M9 18 H15 M10 21 H14"/><path d="M12 3 C8 3 6 6 6 9 C6 12 9 13 9 16 H15 C15 13 18 12 18 9 C18 6 16 3 12 3 Z"/></svg><p>Animated Random Offset and Falling make the system update on every frame while they are on, as Wind does. Switched off, they cost nothing.</p></div>
+      <div class="note tip"><svg viewBox="0 0 24 24"><path d="M9 18 H15 M10 21 H14"/><path d="M12 3 C8 3 6 6 6 9 C6 12 9 13 9 16 H15 C15 13 18 12 18 9 C18 6 16 3 12 3 Z"/></svg><p>Animated Random Offset and Falling make the system update every frame while they're on, the same as Wind. Switched off, they cost nothing.</p></div>
     </div>
     <figure class="uishot"><div class="media"><img src="media/ui/sec_transform.webp" alt="Rocks relaxed into even spacing and sunk up to 30 cm, deeper for the bigger ones." loading="lazy"></div></figure>
   </div>
@@ -111,20 +111,20 @@
   <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Transform tab</b> <span class="sep">›</span> <b>Edits</b></div>
   <div class="ui-duo flip">
     <div>
-      <p>The tree in front of a door, the rock poking through a path: each system has three edit slots. <span class="ui">Add Edit</span> puts a sphere at the 3D cursor (click on the ground first) with a set of arrows inside it.</p>
+      <p>Edits are for fixing a few instances by hand, like a tree in front of a door or a rock in the middle of a path. Each system has three edit slots. <span class="ui">Add Edit</span> puts a sphere at the 3D cursor (click on the ground first) with a set of arrows inside it.</p>
       <ul>
         <li><b>The sphere picks.</b> Move it over the instances, and scale it to change its reach.</li>
         <li><b>The arrows edit.</b> Move, turn or scale them and the picked instances follow. The arrows are parented to the sphere, so moving the sphere carries the edit to other instances.</li>
       </ul>
       <dl class="opts">
         <dt>Single</dt><dd>Only the instance closest to the sphere's centre.</dd>
-        <dt>Zone</dt><dd>Every instance inside the sphere, fully.</dd>
-        <dt>Proportional</dt><dd>Every instance inside, the edit fading toward the edge with its own Shape, Bias, graph and Noise.</dd>
-        <dt>Remove</dt><dd>Hides the picked instances instead; Proportional thins them toward the edge.</dd>
-        <dt>Stick To Surface</dt><dd>Moved instances drop back onto the ground: only the sideways part of a move counts.</dd>
+        <dt>Zone</dt><dd>All instances inside the sphere, at full strength.</dd>
+        <dt>Proportional</dt><dd>All instances inside, with the edit fading out toward the edge. It has Shape, Bias, graph and Noise settings.</dd>
+        <dt>Remove</dt><dd>Hides the picked instances instead. With Proportional, they thin out toward the edge.</dd>
+        <dt>Stick To Surface</dt><dd>Moved instances drop back onto the ground, so only sideways movement counts.</dd>
       </dl>
       <p>While the sphere or the arrows are selected, <span class="ui">Highlight Picks</span> marks the picked instances with orange dots. The buttons on a slot's row select the sphere or the arrows, put the arrows back (undoing the edit), or remove the slot and its two empties.</p>
-      <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11 V16 M12 7.5 V8"/></svg><p>Edits follow places, not particular instances: change the seed or the density and the sphere picks whatever stands there then. Use them for a handful of fixes; to place many instances by hand, <a href="manual-physics.html#convert">Convert To Manual</a> is the better tool. Edits are not copied to other systems or saved in presets.</p></div>
+      <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11 V16 M12 7.5 V8"/></svg><p>An edit applies to a place, not to particular instances. If you change the seed or the density, the sphere picks whatever is there afterwards. Edits are meant for a few fixes. To place a lot of instances by hand, <a href="manual-physics.html#convert">Convert To Manual</a> is the better tool. Edits are not copied to other systems or saved in presets.</p></div>
     </div>
     <figure class="uishot"><div class="media"><img src="media/ui/sec_edits.webp" alt="The Edits section: Highlight Picks and the first edit slot." loading="lazy"></div></figure>
   </div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Look · Eco Scatter Docs</title>
-<meta name="description" content="Which model lands on each point, cheap stand-ins for heavy models, and detail that drops with distance.">
+<meta name="description" content="Which model goes on each point, lighter stand-ins for heavy models, and less detail further away.">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -21,21 +21,21 @@
 <div class="layout">
 <aside class="sitenav" aria-label="Documentation"></aside>
 <main class="doc">
-<div class="pagehead"><span class="eyebrow">Build a scatter · Look tab</span><h1>Look</h1><p class="lead">Which model lands on each point, cheap stand-ins for heavy models, and detail that drops with distance.</p><span class="num-bg">8</span></div>
+<div class="pagehead"><span class="eyebrow">Build a scatter · Look tab</span><h1>Look</h1><p class="lead">Which model goes on each point, lighter stand-ins for heavy models, and less detail further away.</p><span class="num-bg">8</span></div>
 <section id="instancing">
   <h2>Instancing</h2>
-  <p class="sub">Which model lands on each point.</p>
+  <p class="sub">Which model is placed on each point.</p>
   <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Look tab</b> <span class="sep">›</span> <b>Instancing</b></div>
   <div class="ui-duo">
     <div>
-      <p><span class="ui">Source Collection</span> holds the models. Every object in it is a variant with a share of the scatter, shown as a percentage. Click one to type a figure, lock the ones you have settled, and <span class="ui">Equal Split</span> to start again. The eye hides a model (its spots stay empty).</p>
+      <p><span class="ui">Source Collection</span> holds the models. Each object in it gets a share of the scatter, shown as a percentage. Click a percentage to type a new one, lock the ones you're happy with, or click <span class="ui">Equal Split</span> to reset them. The eye icon hides a model, and its spots stay empty.</p>
       <h3>Output</h3>
       <dl class="opts">
-        <dt>Weighted</dt><dd>Each model by its %; <em>Variation Bias</em> leans the pick to the first models or the last.</dd>
+        <dt>Weighted</dt><dd>Uses each model's percentage. <em>Variation Bias</em> favours the first or the last models in the list.</dd>
         <dt>Fit Scale</dt><dd>The biggest spots get the biggest models.</dd>
-        <dt>Fit Space</dt><dd>Each spot gets the biggest model that fits the room round it: big trees in clearings, bushes between.</dd>
+        <dt>Fit Space</dt><dd>Each spot gets the biggest model that fits the space around it, so big trees go in open areas and bushes fill the gaps.</dd>
         <dt>Colour Map</dt><dd>Paint where each model grows, one colour per model.</dd>
-        <dt>Points</dt><dd>A point cloud with rotation, scale and <code>model_index</code>, for your own node setups.</dd>
+        <dt>Points</dt><dd>Outputs a point cloud with rotation, scale and <code>model_index</code>, for use in your own node setups.</dd>
       </dl>
     </div>
     <figure class="uishot"><div class="media"><img src="media/ui/sec_instancing.webp" alt="Two shrub models sharing a system evenly, Patches at 0.6 with a 12 m stand." loading="lazy"></div></figure>
@@ -43,15 +43,15 @@
 
   <figure class="wide"><div class="media"><img src="media/views/pick_methods.webp" alt="Three boulders (0.5 m red, 1 m yellow, 1.7 m blue) and the same points, from above. Weighted mixes them by their %; Fit Scale gives the biggest points the biggest rock; Fit Space puts a rock only where it fits; Colour Map follows three painted zones." loading="lazy"></div></figure>
   <h3>Patches</h3>
-  <p>A plain scatter rolls a model per instance: an even sprinkle of everything. <span class="ui">Patches</span> is the odds that an instance takes the model of the stand it is in, and <span class="ui">Patch Size</span> how wide a stand is.</p>
+  <p>Normally each instance picks its model at random, so all the models are mixed evenly. <span class="ui">Patches</span> groups them instead. It's the chance that an instance uses the same model as the patch it's in. <span class="ui">Patch Size</span> sets how wide the patches are.</p>
   <figure class="wide"><div class="compare"><img src="media/views/patches_off.webp" alt="Patches 0" loading="lazy"><div class="after"><img src="media/views/patches_on.webp" alt="Patches 0.95" loading="lazy"></div><div class="bar"></div><div class="knob"></div><span class="lab l">Patches 0</span><span class="lab r">Patches 0.95</span></div></figure>
 
   <h3>Per-model fixes, Limit Overlap, Offload</h3>
-  <p><span class="ui">Per-Model Transforms</span> gives each model its own offset, rotation, scale and random turn (the axes button on its row); <span class="ui">Origin to Base</span> stands every model on its base. <span class="ui">Limit Overlap</span> removes instances whose footprint clashes with another's (<b>Self</b>), the surface's open edge (<b>Border</b>) or a collection's <b>Objects</b>. <span class="ui">Offload Models…</span> moves the models into another .blend and links them back.</p>
+  <p><span class="ui">Per-Model Transforms</span> lets you set a separate offset, rotation, scale and random turn for each model (the axes button on its row). <span class="ui">Origin to Base</span> stands each model on its base. <span class="ui">Limit Overlap</span> removes instances whose footprint clashes with another's (<b>Self</b>), the surface's open edge (<b>Border</b>) or a collection's <b>Objects</b>. <span class="ui">Offload Models…</span> moves the models into another .blend and links them back.</p>
 
   <figure class="wide"><div class="compare"><img src="media/views/overlap_off.webp" alt="Limit Overlap off" loading="lazy"><div class="after"><img src="media/views/overlap_on.webp" alt="Limit Overlap: Self" loading="lazy"></div><div class="bar"></div><div class="knob"></div><span class="lab l">Limit Overlap off</span><span class="lab r">Limit Overlap: Self</span></div></figure>
   <h3>Shader Attributes</h3>
-  <p>Switch on the <span class="ui">Shader Attributes</span> box and every instance carries values that materials can read:</p>
+  <p>Turn on <span class="ui">Shader Attributes</span> to give each instance these values for its materials to read:</p>
   <table class="kv">
     <tr><th>Output</th><th>What it is</th></tr>
     <tr><td>Random</td><td>0–1, one random number per instance.</td></tr>
@@ -66,25 +66,25 @@
     <tr><td>Age</td><td>0 for the smallest of the system, 1 for the largest.</td></tr>
     <tr><td>Surface UV</td><td>The surface's UV under it.</td></tr>
   </table>
-  <p><span class="ui">Add Node To Materials</span> puts an <b>Eco Instance Info</b> node into the models' materials. Wire its outputs into a Mix, a Hue/Saturation or a Color Ramp to vary colour and roughness. An Attribute node of type <em>Instancer</em> named <code>eco_random</code>, <code>eco_slope</code> and so on reads them too.</p>
+  <p><span class="ui">Add Node To Materials</span> puts an <b>Eco Instance Info</b> node into the models' materials. Connect its outputs to a Mix, Hue/Saturation or Color Ramp node to vary colour and roughness. You can also read them with an Attribute node set to <em>Instancer</em>, using names like <code>eco_random</code> and <code>eco_slope</code>.</p>
 
 </section>
 
 <section id="displayas">
   <h2>Display As</h2>
-  <p class="sub">Swap heavy models for cheap stand-ins.</p>
+  <p class="sub">Replace heavy models with lighter stand-ins.</p>
   <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Look tab</b> <span class="sep">›</span> <b>Display As</b></div>
   <div class="ui-duo flip">
     <div>
-      <p>In the Solid viewport, the Rendered one or the render, as the three <span class="ui">Applies In</span> icons say.</p>
+      <p>The three <span class="ui">Applies In</span> icons set whether the stand-ins are used in Solid view, Rendered view or the final render.</p>
       <dl class="opts">
         <dt>Pool Shape</dt><dd>A gallery of 30 built-in shapes (trees, pines, ferns, boulders, stumps, grass tufts…), plus Axes and Arrow helpers for checking alignment.</dd>
         <dt>Proxy Set</dt><dd>A collection, one stand-in per model, matched to the same pick.</dd>
         <dt>Point Cloud</dt><dd>Points spread over each model.</dd>
         <dt>Voxels</dt><dd>A blocky, much lighter version of each model.</dd>
-        <dt>Thinned</dt><dd>A random share of each model's faces; the outline still reads.</dd>
+        <dt>Thinned</dt><dd>Keeps a random part of each model's faces. The overall shape is still recognisable.</dd>
       </dl>
-      <p><span class="ui">Match Size</span> scales the stand-in to the model it replaces. <span class="ui">Bake To Proxy Set</span> writes the worked-out stand-ins as real objects, so they are no longer computed on every update.</p>
+      <p><span class="ui">Match Size</span> scales the stand-in to the model it replaces. <span class="ui">Bake To Proxy Set</span> saves the stand-ins as real objects, so they don't have to be recalculated on each update.</p>
     </div>
     <figure class="uishot"><div class="media"><img src="media/ui/sec_displayas.webp" alt="A pool shape standing in for the canopy trees." loading="lazy"></div></figure>
   </div>
@@ -93,13 +93,13 @@
 
 <section id="lod">
   <h2>Distance LOD</h2>
-  <p class="sub">Full detail close up, less far away.</p>
+  <p class="sub">Use simpler models further from the camera.</p>
   <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Look tab</b> <span class="sep">›</span> <b>Distance LOD</b></div>
   <div class="ui-duo">
     <div>
-      <p>Full detail up to <span class="ui">Swap Beyond</span>, then up to four reduced levels, each from its own distance with its own collection, then the Display As stand-in past the last. A tree at 80 metres needs a silhouette and a trunk, not every leaf. <span class="ui">Transition</span> swaps a growing share of instances over that many metres instead of all at one line.</p>
+      <p>Models are shown at full detail up to <span class="ui">Swap Beyond</span>. After that come up to four simpler levels, each with a start distance and a collection of models. Beyond the last level, the Display As stand-in is used. <span class="ui">Transition</span> swaps instances gradually over that many metres, so there's no visible line where they change.</p>
       <p>The magnifier fills the levels for you: it looks for <code>Pine_LOD1</code> to <code>_LOD4</code>, <code>Pine_LP</code>, <code>Pine_Low</code> and other common spellings.</p>
-      <p>LOD measures from a controller (<a href="optimize.html#controllers">Optimize › Controllers</a>); with none it measures from the world origin, and the panel says so.</p>
+      <p>LOD distances are measured from a controller (<a href="optimize.html#controllers">Optimize › Controllers</a>). Without one, they're measured from the world origin, and the panel shows a note about it.</p>
     </div>
     <figure class="uishot"><div class="media"><img src="media/ui/sec_lod.webp" alt="Distance LOD swapping to the stand-in past 60 m." loading="lazy"></div></figure>
   </div>

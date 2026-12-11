@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biomes · Eco Scatter Docs</title>
-<meta name="description" content="Whole plant communities as one thing: the biome library, the manager, and the Biome Builder that grows a forest from your own models.">
+<meta name="description" content="Multi-layer scatters saved together: the biome library, the manager, and the Biome Builder, which builds a biome from your own models.">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -21,79 +21,79 @@
 <div class="layout">
 <aside class="sitenav" aria-label="Documentation"></aside>
 <main class="doc">
-<div class="pagehead"><span class="eyebrow">Nature</span><h1>Biomes</h1><p class="lead">Whole plant communities as one thing: the biome library, the manager, and the Biome Builder that grows a forest from your own models.</p><span class="num-bg">11</span></div>
+<div class="pagehead"><span class="eyebrow">Nature</span><h1>Biomes</h1><p class="lead">Multi-layer scatters saved together: the biome library, the manager, and the Biome Builder, which builds a biome from your own models.</p><span class="num-bg">11</span></div>
 <section id="biomes">
   <h2>What a biome is</h2>
-  <p class="sub">A whole scatter, saved as one thing.</p>
+  <p class="sub">A complete multi-layer scatter, saved together.</p>
   <div class="where"><i></i><b>Sidebar</b> <span class="sep">›</span> <b>Eco Scatter</b> <span class="sep">›</span> <b>Biomes</b></div>
-  <p>A biome holds several systems, their models, densities, growth forms and relationships. Pick one, point it at a surface, and a finished plant community lands on it as a group, layer by layer while you watch (still one undo).</p>
+  <p>A biome holds several systems, their models, densities, growth forms and relationships. Pick one and apply it to a surface. The layers are added one after another as a group, and the whole thing can be undone in one step.</p>
   <h3>Adding a biome</h3>
   <dl class="opts">
-    <dt>Everywhere · Draw Area · Draw Path</dt><dd>Scatter across the whole surface, or draw on it after adding: the manager closes, you draw, and every layer scatters in what you drew (or along it, a Pathway Width wide).</dd>
-    <dt>Display As</dt><dd>Starts every layer as Bounds, Points, Point Cloud, Voxels or Thinned in the viewport.</dd>
-    <dt>Share Pattern Textures</dt><dd>Layers whose pattern texture is the same share it.</dd>
-    <dt>Density</dt><dd>Scaled on the way in (Density Multiplier), so a biome authored for a small patch does not arrive as ten million instances on a valley.</dd>
+    <dt>Everywhere · Draw Area · Draw Path</dt><dd>Scatter across the whole surface, or draw the area after adding. The manager closes so you can draw, and all the layers are scattered inside the shape (or along the line, Pathway Width wide).</dd>
+    <dt>Display As</dt><dd>Shows all layers as Bounds, Points, Point Cloud, Voxels or Thinned in the viewport to start with.</dd>
+    <dt>Share Pattern Textures</dt><dd>Layers that use the same pattern texture share one copy of it.</dd>
+    <dt>Density</dt><dd>Scales the density as the biome is added (Density Multiplier). This is useful when a biome made for a small patch is used on a large terrain.</dd>
   </dl>
   <h3>Your own biomes</h3>
-  <p><span class="ui">Create Biome…</span> saves your systems, their models and a rendered icon to your library; <span class="ui">Save Group As Biome</span> does it from a group's menu. A biome's menu marks it as a favourite, edits its metadata (name, author, website, description, keywords, all searchable) and makes a new icon from the scene.</p>
+  <p><span class="ui">Create Biome…</span> saves your systems, their models and a rendered icon to your library. <span class="ui">Save Group As Biome</span> in a group's menu does the same for a group. From a biome's menu you can mark it as a favourite, edit its details (name, author, website, description and keywords, which are all searchable) and render a new icon from the scene.</p>
 </section>
 
 <section id="manager">
   <h2>The manager</h2>
-  <p class="sub">A full window for the library, the scene and the settings.</p>
+  <p class="sub">A separate window for the library, the scene overview and the settings.</p>
   <div class="where"><i></i><b>Biomes</b> <span class="sep">›</span> <b>Open Biomes</b></div>
   <dl class="opts">
     <dt>Biomes</dt><dd>The library, by folder, with Favourites and search.</dd>
-    <dt>Scatpack</dt><dd>Install a <code>.scatpack</code> (or drop one into Blender), add search folders, remove a package (it goes to the Recycle Bin).</dd>
-    <dt>Lister</dt><dd>Every surface and system in the scene, with counts, area, toggles, and Operations on every ticked system.</dd>
-    <dt>Statistics</dt><dd>What each surface and system costs in instances and triangles.</dd>
-    <dt>Preferences</dt><dd>Export / Import Settings, Emitter Swapping, Hide System Objects, and every add-on preference.</dd>
+    <dt>Scatpack</dt><dd>Install a <code>.scatpack</code> (or drag one into Blender), add search folders, or remove a pack (it goes to the Recycle Bin).</dd>
+    <dt>Lister</dt><dd>All surfaces and systems in the scene, with counts, areas and toggles. Operations applies actions to the ticked systems.</dd>
+    <dt>Statistics</dt><dd>Instance and triangle counts for each surface and system.</dd>
+    <dt>Preferences</dt><dd>Export / Import Settings, Emitter Swapping, Hide System Objects, and all the other add-on preferences.</dd>
   </dl>
   <figure class="wide"><div class="media"><img src="media/install/manager-scatpack.webp" alt="The manager's Scatpack tab" loading="lazy"></div></figure>
-  <p>Biomes are files, so they travel. Biomes and presets exported from other scatter add-ons (<code>.biome</code> and <code>.preset</code> files) are read too, settings and models included. An import note lists anything that could not come across, such as a collection the file does not carry.</p>
+  <p>Biomes are saved as files, so you can copy them to other computers. Eco Scatter can also read biomes and presets exported from other scatter add-ons (<code>.biome</code> and <code>.preset</code> files), including their settings and models. After importing, a note lists anything that couldn't be brought over, such as a collection that isn't in the file.</p>
   <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11 V16 M12 7.5 V8"/></svg><p><b class="h">Biome pack licences</b>Some biome packs are licensed for use only with the tool they were made for. Before importing, check that your pack's licence allows use in other add-ons. Biomes you made yourself are not affected. Eco Scatter does not include, unlock or share any biome pack, and is not affiliated with the makers of other scatter tools. A notice says the same the first time in a session you open the biomes, add a biome or install a pack from another tool.</p></div>
   <p>Installing packs and the library folder are covered step by step in <a href="installation.html#biomes">Installation › Biomes &amp; your library</a>.</p>
 </section>
 
 <section id="builder">
   <h2>The Biome Builder</h2>
-  <p class="sub">Grow a whole biome from your own models.</p>
+  <p class="sub">Build a biome from your own models.</p>
   <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>New System</b> <span class="sep">›</span> <b>Biome Builder</b></div>
   <figure class="wide"><div class="media"><span class="badge"><i></i>Clip</span><video src="media/clips/biome-maturity.mp4" poster="media/clips/biome-maturity.jpg" autoplay muted loop playsinline preload="metadata"></video></div></figure>
   <div class="ui-duo">
     <div>
       <ol class="steps">
         <li><b>Pick a biome</b>In the New System card's Biome Builder row, choose <b>Temperate Forest</b>, <b>Boreal Forest</b>, <b>Tropical Rainforest</b>, <b>Savanna</b>, <b>Desert</b> or <b>Alpine Treeline</b>, and press <span class="ui">New Biome</span>. Its card appears above the Systems list.</li>
-        <li><b>Fill the slots</b>Canopy Trees, Shrubs, Grass, Rocks…: the arrow adds the selected objects (or the collection clicked in the Outliner); <span class="ui">+</span> adds a row to fill by hand. Each row's <em>Mix</em> sets how common it is against the others.</li>
-        <li><b>Press Grow</b>Each filled slot becomes an ordinary scatter system, named for its role and grouped under the biome.</li>
+        <li><b>Fill the slots</b>For each slot (Canopy Trees, Shrubs, Grass, Rocks and so on), the arrow adds the selected objects, or the collection you clicked in the Outliner. <span class="ui">+</span> adds an empty row to fill by hand. <em>Mix</em> sets how common each row is compared with the others.</li>
+        <li><b>Click Grow</b>Each filled slot becomes a normal scatter system, named after its slot and grouped under the biome.</li>
       </ol>
-      <p>The sliders stay live: <span class="ui">Density</span>, <span class="ui">Maturity</span>, the biome's own slider (Undergrowth, Open Woodland, Understory, Rainfall or Treeline) and <span class="ui">Seed</span> change every layer while you drag, and so do a slot's Mix, Amount and Size. Each grown slot shows its real count and its models' height.</p>
-      <p>Switch a slot's <em>Live</em> link off to edit its system by hand and keep your edits. <span class="ui">✓</span> (Apply Biome) makes the biome's systems ordinary systems: each keeps exactly what it has, its treeline and region masks become plain attributes on the surface (named after the biome and layer), and the card goes. <span class="ui">✕</span> removes the biome, and its systems too if you tick it.</p>
+      <p>You can keep adjusting after growing. <span class="ui">Density</span>, <span class="ui">Maturity</span>, <span class="ui">Seed</span> and the biome-specific slider (Undergrowth, Open Woodland, Understory, Rainfall or Treeline) update all the layers as you drag. A slot's Mix, Amount and Size work the same way. Each grown slot shows its instance count and its models' height.</p>
+      <p>Turn off a slot's <em>Live</em> link if you want to edit its system by hand without the biome changing it. <span class="ui">✓</span> (Apply Biome) turns the biome's systems into normal systems. They keep their current settings, their treeline and region masks are saved as attributes on the surface (named after the biome and layer), and the biome card is removed. <span class="ui">✕</span> removes the biome, and also its systems if you tick that option.</p>
     </div>
     <figure class="uishot"><div class="media"><img src="media/ui/main_biomebuilder.webp" alt="The Temperate Forest card: four sliders, the region, and one row per layer with its live count." loading="lazy"></div></figure>
   </div>
-  <figure class="wide"><div class="media"><img src="media/views/biome.webp" alt="The grown forest: canopy, understory, shrubs, grass, ferns, rocks and deadwood, all reacting to each other." loading="lazy"></div></figure>
+  <figure class="wide"><div class="media"><img src="media/views/biome.webp" alt="The grown forest: canopy, understory, shrubs, grass, ferns, rocks and deadwood, with the layers reacting to each other." loading="lazy"></div></figure>
   <h3>What the layers do</h3>
   <ul>
-    <li>Grass and flowers thin out under the crowns, ferns gather in the shade, shrubs form a belt at forest edges and gaps.</li>
-    <li>Savanna trees and desert shrubs keep even distances; boreal trees grow in clumps; rainforest saplings ring their parents; desert cacti shelter by the shrubs.</li>
-    <li>Alpine trees shrink toward a natural treeline (lower on cold north faces, with a wobble along it), and a lusher meadow with flowers and scree lies above.</li>
-    <li>Spacing and distances come from your models' own size, so big and small trees both look right.</li>
+    <li>Grass and flowers thin out under the trees, ferns collect in the shade, and shrubs grow along forest edges and in gaps.</li>
+    <li>Savanna trees and desert shrubs are evenly spaced. Boreal trees grow in clumps. Rainforest saplings grow around the bigger trees, and desert cacti grow next to shrubs.</li>
+    <li>Alpine trees get smaller toward the treeline, which is lower on cold north-facing slopes and uneven along its length. Above it there's a meadow with flowers and scree.</li>
+    <li>Spacing and distances are based on the size of your models, so it works with both large and small trees.</li>
   </ul>
-  <div class="note warn"><svg viewBox="0 0 24 24"><path d="M12 3 L22 20 H2 Z"/><path d="M12 10 V14 M12 17 V17.5"/></svg><p><b class="h">Heavy models and LOD packs</b>Grow asks first when the biome would pass your heavy-scatter limits, and offers to draw the heaviest layers as boxes in the viewport (the render always uses the real models). A collection that keeps several levels of detail (child collections <code>_lod0</code>, <code>_lod1</code>, or objects <code>_LOD0</code>, <code>_LOD1</code>) uses one level; <em>Asset LOD</em> on the card picks which.</p></div>
+  <div class="note warn"><svg viewBox="0 0 24 24"><path d="M12 3 L22 20 H2 Z"/><path d="M12 10 V14 M12 17 V17.5"/></svg><p><b class="h">Heavy models and LOD packs</b>If the biome would go over your heavy-scatter limits, Grow asks first and offers to show the heaviest layers as boxes in the viewport. The render always uses the real models. A collection that keeps several levels of detail (child collections <code>_lod0</code>, <code>_lod1</code>, or objects <code>_LOD0</code>, <code>_LOD1</code>) uses only one level. <em>Asset LOD</em> on the card sets which one.</p></div>
 </section>
 
 <section id="regions">
   <h2>Biome Regions</h2>
-  <p class="sub">Several biomes on one terrain, each in its own area.</p>
+  <p class="sub">Put several biomes on one terrain, each in a different area.</p>
   <p>Each biome card has a <span class="ui">Region</span> row that sets where on the surface that biome grows:</p>
   <dl class="opts">
-    <dt>Fill The Rest</dt><dd>The default: wherever the other biomes' regions leave room. When every biome on a surface fills, they all grow everywhere.</dd>
-    <dt>Paint</dt><dd>Click <em>Paint</em> and paint the biome's area in Vertex Paint, in the biome's own colour. Click again to stop.</dd>
-    <dt>Image</dt><dd>Wherever a channel of an image is bright, through the surface's UV map.</dd>
+    <dt>Fill The Rest</dt><dd>The default. The biome grows wherever the other biomes' regions don't. If all the biomes on a surface are set to this, they all grow everywhere.</dd>
+    <dt>Paint</dt><dd>Click <em>Paint</em> and paint the biome's area in Vertex Paint, in the biome's colour. Click again to stop.</dd>
+    <dt>Image</dt><dd>Where a channel of an image is bright, using the surface's UV map.</dd>
     <dt>Curve</dt><dd>Inside a curve, seen from above. The pen button draws one on the surface.</dd>
   </dl>
-  <p><span class="ui">Priority</span> decides who keeps the ground where two regions overlap. <span class="ui">Blend</span> is the width in metres over which one biome fades into the next, and <span class="ui">Noise</span> makes that edge wander (its <em>Scale</em> sets the size of the bumps). The card shows how much of the surface each biome covers. Edges follow the surface's vertices, so a finer surface gives a finer edge.</p>
+  <p><span class="ui">Priority</span> decides which biome wins where two regions overlap. <span class="ui">Blend</span> is the width in metres over which one biome fades into the next, and <span class="ui">Noise</span> makes that boundary uneven (its <em>Scale</em> sets the size of the variation). The card shows how much of the surface each biome covers. Edges follow the surface's vertices, so a finer surface gives a finer edge.</p>
 </section>
 
 <nav class="pager" aria-label="Pages"></nav>

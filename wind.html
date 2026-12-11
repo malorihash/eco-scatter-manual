@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wind · Eco Scatter Docs</title>
-<meta name="description" content="A physical wind: real speeds in m/s, gusts that travel across the scene, and plants that sway by their own size.">
+<meta name="description" content="Wind speed in m/s, gusts that move across the scene, and plants that sway according to their size.">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -21,20 +21,20 @@
 <div class="layout">
 <aside class="sitenav" aria-label="Documentation"></aside>
 <main class="doc">
-<div class="pagehead"><span class="eyebrow">Nature</span><h1>Wind</h1><p class="lead">A physical wind: real speeds in m/s, gusts that travel across the scene, and plants that sway by their own size.</p><span class="num-bg">9</span></div>
+<div class="pagehead"><span class="eyebrow">Nature</span><h1>Wind</h1><p class="lead">Wind speed in m/s, gusts that move across the scene, and plants that sway according to their size.</p><span class="num-bg">9</span></div>
 <section id="overview">
-  <h2>A wind that behaves like air</h2>
-  <p class="sub">Real units, travelling gusts, and plants that answer to their own size.</p>
+  <h2>How the wind works</h2>
+  <p class="sub">Wind speed in m/s, gusts that move across the scene, and plants that sway according to their size.</p>
   <div class="where"><i></i><b>Scatter</b> <span class="sep">›</span> <b>Look tab</b> <span class="sep">›</span> <b>Wind</b></div>
   <figure class="wide"><div class="media"><span class="badge"><i></i>Clip</span><video src="media/clips/wind.mp4" poster="media/clips/wind.jpg" autoplay muted loop playsinline preload="metadata"></video></div></figure>
   <div class="ui-duo">
     <div>
-      <p>Wind bends instances from their base over time. It is animated: scrub the timeline and it plays. The model behind it comes from research into atmospheric turbulence and field measurements of swaying plants:</p>
+      <p>Wind bends instances from their base, and it's animated, so it plays when you scrub the timeline. The motion is based on published measurements of wind near the ground and of how plants sway.</p>
       <ul>
-        <li><b>Wind Speed is in m/s</b>, as a weather forecast gives it (10 m above the ground). The <b>Beaufort</b> menu beside it sets a force from Calm to Storm, and a line under it says what that force looks like ("Leaves and small twigs in constant motion").</li>
-        <li><b>The air moves as one fluid.</b> A system's plants sway together, at a frequency set by their average height, as a wheat field waves at one rhythm. Each plant still bends by its own size. In a crop or dense meadow the sway forms bands across the wind that roll downwind.</li>
-        <li><b>Gusts travel.</b> Gust patches roll downwind at about the wind's speed, and the wind's direction wanders with them. They arrive as short, strong gusts between longer, gentler lulls. <span class="ui">Gustiness</span> sets how strong they are; <span class="ui">Gust Size</span> how big, in metres.</li>
-        <li><b>Every plant answers to its own size.</b> Wind is weaker near the ground, so grass feels about half of the forecast speed and a tall tree all of it. Taller plants are stiffer and sway more slowly: wheat about 1.4 swings a second, a 20 m tree about 0.3.</li>
+        <li><b>Wind Speed</b> is in m/s, the same as in a weather forecast (measured 10 m above the ground). The <b>Beaufort</b> menu next to it sets a force from Calm to Storm, and the line underneath describes what that looks like, for example "Leaves and small twigs in constant motion".</li>
+        <li><b>Plants in a system sway together.</b> The sway speed depends on their average height, so a field of wheat moves at one rhythm. Each plant still bends according to its own size. In a crop or a dense meadow you'll see bands of movement rolling downwind.</li>
+        <li><b>Gusts move across the scene.</b> They travel downwind at about the wind speed, and the wind direction shifts a little as they pass. Short, strong gusts alternate with longer, calmer spells. <span class="ui">Gustiness</span> sets how strong they are and <span class="ui">Gust Size</span> how big, in metres.</li>
+        <li><b>Size matters.</b> Wind is weaker near the ground, so grass gets about half the forecast speed and a tall tree gets all of it. Taller plants are stiffer and sway more slowly. Wheat sways about 1.4 times a second, a 20 m tree about 0.3 times.</li>
       </ul>
     </div>
     <figure class="uishot"><div class="media"><img src="media/ui/sec_wind.webp" alt="Wind on the grass: 5 m/s, a Beaufort force 3 description, and the Grass plant type." loading="lazy"></div></figure>
@@ -43,15 +43,15 @@
 
 <section id="plants">
   <h2>Plant types</h2>
-  <p class="sub">The plant numbers, set for you by the growth form.</p>
-  <p>The <span class="ui">Plant</span> menu sets the plant numbers for <b>Grass</b>, <b>Crops &amp; Reeds</b>, <b>Flowers &amp; Herbs</b>, <b>Ferns</b>, <b>Shrubs</b>, <b>Broadleaf Trees</b>, <b>Conifers</b>, <b>Palms</b>, <b>Moss</b>, <b>Leaf Litter</b> or <b>Rigid</b>. A system's growth form picks one for you. A line under the plant rows tells you what that means for your models, for example "0.5 m plants: lean ~10 deg, sway 1.4 Hz".</p>
+  <p class="sub">How the plants respond to the wind. The growth form sets these for you.</p>
+  <p>The <span class="ui">Plant</span> menu sets the values below for <b>Grass</b>, <b>Crops &amp; Reeds</b>, <b>Flowers &amp; Herbs</b>, <b>Ferns</b>, <b>Shrubs</b>, <b>Broadleaf Trees</b>, <b>Conifers</b>, <b>Palms</b>, <b>Moss</b>, <b>Leaf Litter</b> or <b>Rigid</b>. A system's growth form picks one for you. A line under the settings tells you what they mean for your models, for example "0.5 m plants: lean ~10 deg, sway 1.4 Hz".</p>
   <dl class="opts">
     <dt>Flexibility</dt><dd>How far the plant bends in a strong wind, in degrees.</dd>
-    <dt>Sway Rate</dt><dd>The plant's own swing rate (Hz) before its height slows it. The fastest a stand sways is 2 swings a second.</dd>
-    <dt>Damping</dt><dd>How soon a plant settles after a gust. Plants are springs: each leans with the gust passing over it, swings back after it, and keeps swaying, more or less depending on Damping.</dd>
-    <dt>Leaf Flutter</dt><dd>A small, slow tremble on top.</dd>
-    <dt>Variation</dt><dd>Nudges each plant a little out of step. A uniform crop waves in rows; a mixed meadow moves more freely.</dd>
-    <dt>Dir Variation</dt><dd>How far the direction wanders.</dd>
+    <dt>Sway Rate</dt><dd>How fast the plant sways (Hz) before its height slows it down. The maximum is 2 times a second.</dd>
+    <dt>Damping</dt><dd>How quickly a plant settles after a gust. Plants act like springs. They lean with a gust, swing back after it has passed, and keep swaying for a while. Higher Damping makes them settle sooner.</dd>
+    <dt>Leaf Flutter</dt><dd>A small, slow trembling at the top of the plant.</dd>
+    <dt>Variation</dt><dd>Puts each plant a little out of step with its neighbours. Use a low value for an even crop and a higher one for a mixed meadow.</dd>
+    <dt>Dir Variation</dt><dd>How much the wind direction varies.</dd>
     <dt>Position Sway</dt><dd>Lets instances shift slightly as well as bend.</dd>
   </dl>
 </section>
@@ -60,22 +60,22 @@
   <h2>Shelter, hills and ground roughness</h2>
   <dl class="opts">
     <dt>Ground Roughness</dt><dd>How much the ground slows the wind near it, with a menu: Open Ground, Fields, Scattered Shrubs, Woodland Edge.</dd>
-    <dt>Shelter</dt><dd>Plants under and downwind of taller ones get less wind. Pick the system (its trees), an object or a collection that shelters them. An object shelters by its own shape: behind a wall the calm runs the wall's whole length, behind a house it follows the house's outline and its roof heights. It works only downwind: plants upwind of the shelter, beside it, or farther away than <em>Reach</em> keep the full wind. <em>Reach</em> is how far the calm wake goes, in heights of the tree or object; it turns with the wind.</dd>
+    <dt>Shelter</dt><dd>Plants under or downwind of something taller get less wind. Pick the system (its trees), an object or a collection that gives the shelter. Objects use their actual shape, so the sheltered area behind a wall runs the length of the wall, and behind a house it follows the outline and roof heights. Only plants downwind are sheltered. Plants upwind, to the side, or further away than <em>Reach</em> get the full wind. <em>Reach</em> is measured in multiples of the tree's or object's height, and the sheltered area turns when the wind changes direction.</dd>
     <dt>Hill Speed-Up</dt><dd>The wind is faster over crests and ridges, a little slower in hollows, and drops behind steep slopes facing away from it. <em>Hill Size</em> is the size of the hills it reads.</dd>
   </dl>
-  <p>Shelter and Hill Speed-Up are only loaded when you switch them on, so they cost nothing otherwise.</p>
+  <p>Shelter and Hill Speed-Up are only calculated when they're switched on, so they don't slow anything down otherwise.</p>
 </section>
 
 <section id="more">
   <h2>Loop, flowmap, mask and scene wind</h2>
   <dl class="opts">
-    <dt>Follow Scene Wind</dt><dd>Takes direction and speed (in m/s) from the Weather panel's scene wind, so grass bends the way the rain blows. Change the scene wind and every following system answers.</dd>
-    <dt>Loop</dt><dd>Repeats seamlessly over Loop Frames (0 is the scene's range), so an animation plays round without a jump.</dd>
-    <dt>Follow Flowmap</dt><dd>Each plant bends along a flowmap: Rotation's, or one of its own (Paint or Image, or Generate one).</dd>
+    <dt>Follow Scene Wind</dt><dd>Uses the direction and speed (in m/s) of the scene wind in the Weather panel, so the grass bends the same way the rain blows. Changing the scene wind updates all systems that follow it.</dd>
+    <dt>Loop</dt><dd>Makes the wind repeat over Loop Frames (0 uses the scene's frame range), so a looping animation has no jump.</dd>
+    <dt>Follow Flowmap</dt><dd>Plants bend in the direction of a flowmap. It can use the same one as Rotation, or a separate one (Paint, Image, or Generate).</dd>
     <dt>Mask</dt><dd>Limits the wind to part of the surface (see <a href="getting-started.html#masks">feature masks</a>).</dd>
   </dl>
-  <div class="note tip"><svg viewBox="0 0 24 24"><path d="M9 18 H15 M10 21 H14"/><path d="M12 3 C8 3 6 6 6 9 C6 12 9 13 9 16 H15 C15 13 18 12 18 9 C18 6 16 3 12 3 Z"/></svg><p><b class="h">Keep playback light</b>Wind costs nothing while it is off: a system without wind does not update when the frame changes. Leave it off on rocks and debris, and freeze finished layers with the wind still moving (see <a href="optimize.html#freeze">Freeze</a>).</p></div>
-  <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11 V16 M12 7.5 V8"/></svg><p><b class="h">Scenes from older versions</b>Files, presets and biomes made before the physical wind are converted when they open: each system keeps about the same size of lean it had. They will move differently (that is the point), so check a scene you care about after updating.</p></div>
+  <div class="note tip"><svg viewBox="0 0 24 24"><path d="M9 18 H15 M10 21 H14"/><path d="M12 3 C8 3 6 6 6 9 C6 12 9 13 9 16 H15 C15 13 18 12 18 9 C18 6 16 3 12 3 Z"/></svg><p><b class="h">Keep playback fast</b>A system without wind doesn't need to update when the frame changes. Leave wind off on rocks and debris, and freeze finished layers (the wind keeps moving, see <a href="optimize.html#freeze">Freeze</a>).</p></div>
+  <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11 V16 M12 7.5 V8"/></svg><p><b class="h">Scenes from older versions</b>Files, presets and biomes made with the old wind are converted when you open them, and each system keeps about the same amount of lean. The motion will look different, though, so check important scenes after updating.</p></div>
 </section>
 
 <nav class="pager" aria-label="Pages"></nav>
